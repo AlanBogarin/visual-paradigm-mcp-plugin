@@ -42,8 +42,8 @@ specification retrieval are available alongside the original seven tools.
   have positive dimensions, including all 48 sequence messages.
 - Confirmed one VP process owns the workspace; installer rejection with VP running
   was checked without changing the installed JAR.
-- Final gallery and editable project: `output/uml/reference-final/index.html` and
-  `output/uml/reference-final/reference-examples.vpp`. Validation JSONs are alongside them.
+- To generate the UML gallery, validation results and editable project locally,
+  follow the [example workflow](docs/NATIVE_UML.md) and pass the `-SaveProject` switch.
 - Installable package: `target/visual-paradigm-mcp-plugin.zip`.
 
 The PNGs render the input specification; later manual VP edits do not update them.

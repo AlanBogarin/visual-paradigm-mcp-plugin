@@ -1,0 +1,20 @@
+{
+  "name": "Order workflow",
+  "output": "",
+  "width": 1000,
+  "height": 400,
+  "nodes": [
+    {"id": "start", "kind": "start", "x": 40, "y": 180, "w": 30, "h": 30},
+    {"id": "entry", "kind": "action", "text": "Enter order", "x": 150, "y": 150, "w": 180, "h": 90, "fill": "#DBEAFE"},
+    {"id": "valid", "kind": "decision", "text": "Valid?", "x": 430, "y": 140, "w": 140, "h": 110, "fill": "#FEF3C7"},
+    {"id": "save", "kind": "action", "text": "Save order", "x": 680, "y": 150, "w": 180, "h": 90, "fill": "#DCFCE7"},
+    {"id": "end", "kind": "end", "x": 930, "y": 180, "w": 30, "h": 30}
+  ],
+  "edges": [
+    {"from": "start", "to": "entry"},
+    {"from": "entry", "to": "valid"},
+    {"from": "valid", "to": "save", "text": "Yes"},
+    {"from": "valid", "to": "entry", "text": "Correct data", "points": [[500,140],[500,60],[240,60],[240,150]], "labelX": 300, "labelY": 50},
+    {"from": "save", "to": "end"}
+  ]
+}

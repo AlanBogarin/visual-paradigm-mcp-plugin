@@ -1,0 +1,1205 @@
+{
+  "class": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "output",
+      "nodes"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "New absolute .png path on the computer running Visual Paradigm."
+      },
+      "fontSize": {
+        "type": "integer",
+        "minimum": 12,
+        "maximum": 28,
+        "default": 16
+      },
+      "scale": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 2
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 300,
+        "maximum": 8192
+      },
+      "nodes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 8000
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 65,
+              "maximum": 8000
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 28,
+              "maximum": 4000
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 8000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "class"
+              ]
+            },
+            "attributes": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 300,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "type"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "visibility": {
+                    "type": "string",
+                    "enum": [
+                      "private",
+                      "public",
+                      "protected",
+                      "package"
+                    ]
+                  }
+                }
+              }
+            },
+            "operations": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 300,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "returnType"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "returnType": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "visibility": {
+                    "type": "string",
+                    "enum": [
+                      "private",
+                      "public",
+                      "protected",
+                      "package"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "type"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "edges": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "from",
+            "to",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "labelX": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 8192
+            },
+            "labelY": {
+              "type": "integer",
+              "minimum": 58,
+              "maximum": 8192
+            },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                }
+              }
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "association",
+                "dependency",
+                "generalization"
+              ]
+            },
+            "sourceMultiplicity": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "(\\*|[0-9]+(\\.\\.([0-9]+|\\*))?)"
+            },
+            "targetMultiplicity": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "pattern": "(\\*|[0-9]+(\\.\\.([0-9]+|\\*))?)"
+            }
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Optional visible export title; diagram name remains the unique project identity."
+      }
+    }
+  },
+  "activity": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "output",
+      "nodes"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "New absolute .png path on the computer running Visual Paradigm."
+      },
+      "fontSize": {
+        "type": "integer",
+        "minimum": 12,
+        "maximum": 28,
+        "default": 16
+      },
+      "scale": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 2
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 300,
+        "maximum": 8192
+      },
+      "laneWidth": {
+        "type": "integer",
+        "minimum": 300,
+        "maximum": 1000,
+        "default": 400
+      },
+      "partitions": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 20,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        }
+      },
+      "nodes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 8000
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 65,
+              "maximum": 8000
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 28,
+              "maximum": 4000
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 8000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "action",
+                "decision",
+                "merge",
+                "initial",
+                "final",
+                "fork",
+                "join"
+              ]
+            },
+            "partitionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "row": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            }
+          }
+        }
+      },
+      "edges": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "from",
+            "to",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "labelX": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 8192
+            },
+            "labelY": {
+              "type": "integer",
+              "minimum": 58,
+              "maximum": 8192
+            },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                }
+              }
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "controlFlow"
+              ]
+            },
+            "guard": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 500
+            }
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Optional visible export title; diagram name remains the unique project identity."
+      }
+    }
+  },
+  "sequence": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "output",
+      "nodes"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "New absolute .png path on the computer running Visual Paradigm."
+      },
+      "fontSize": {
+        "type": "integer",
+        "minimum": 12,
+        "maximum": 28,
+        "default": 16
+      },
+      "scale": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 2
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 300,
+        "maximum": 8192
+      },
+      "activations": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 500,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "participantId",
+            "start",
+            "end"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "participantId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "start": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "end": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 8,
+              "default": 0
+            }
+          }
+        }
+      },
+      "nodes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 8000
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 65,
+              "maximum": 8000
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 28,
+              "maximum": 4000
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 8000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "actor",
+                "lifeline"
+              ]
+            }
+          }
+        }
+      },
+      "edges": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "from",
+            "to",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "labelX": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 8192
+            },
+            "labelY": {
+              "type": "integer",
+              "minimum": 58,
+              "maximum": 8192
+            },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                }
+              }
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "call",
+                "async",
+                "reply",
+                "create",
+                "delete"
+              ]
+            },
+            "number": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Optional visible export title; diagram name remains the unique project identity."
+      }
+    }
+  },
+  "usecase": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name",
+      "output",
+      "nodes"
+    ],
+    "properties": {
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      },
+      "output": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096,
+        "description": "New absolute .png path on the computer running Visual Paradigm."
+      },
+      "fontSize": {
+        "type": "integer",
+        "minimum": 12,
+        "maximum": 28,
+        "default": 16
+      },
+      "scale": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 4,
+        "default": 2
+      },
+      "width": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 8192
+      },
+      "height": {
+        "type": "integer",
+        "minimum": 300,
+        "maximum": 8192
+      },
+      "specifications": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "useCaseId",
+            "description",
+            "actors",
+            "preconditions",
+            "basicFlows",
+            "alternativeFlows",
+            "postconditions",
+            "tables",
+            "interfaces"
+          ],
+          "properties": {
+            "useCaseId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16000
+            },
+            "actors": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "preconditions": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "businessRules": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 500,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "basicFlows": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "name",
+                  "steps"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "steps": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 200,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "text"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100,
+                          "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4000
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "alternativeFlows": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "name",
+                  "steps",
+                  "outcome"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "originStepIds": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+                    }
+                  },
+                  "originPhase": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 1000
+                  },
+                  "steps": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 500,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "outcome": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2000
+                  },
+                  "returnStepId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100,
+                    "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+                  }
+                }
+              }
+            },
+            "postconditions": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "outcome",
+                  "text"
+                ],
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              }
+            },
+            "tables": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name",
+                  "purpose"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "purpose": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4000
+                  }
+                }
+              }
+            },
+            "interfaces": {
+              "type": "array",
+              "minItems": 0,
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "fields": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 500,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "controls": {
+                    "type": "array",
+                    "minItems": 0,
+                    "maxItems": 500,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4000
+                    }
+                  },
+                  "reference": {
+                    "type": "string",
+                    "minLength": 0,
+                    "maxLength": 4096
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "nodes": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 200,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 200
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 8000
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 65,
+              "maximum": 8000
+            },
+            "w": {
+              "type": "integer",
+              "minimum": 28,
+              "maximum": 4000
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 10,
+              "maximum": 8000
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "actor",
+                "usecase",
+                "system"
+              ]
+            },
+            "parentId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            }
+          }
+        }
+      },
+      "edges": {
+        "type": "array",
+        "minItems": 0,
+        "maxItems": 1000,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "from",
+            "to",
+            "kind"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "from": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "to": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100,
+              "pattern": "[A-Za-z0-9_][A-Za-z0-9_.:-]*"
+            },
+            "name": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            },
+            "labelX": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 8192
+            },
+            "labelY": {
+              "type": "integer",
+              "minimum": 58,
+              "maximum": 8192
+            },
+            "points": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 100,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 8192
+                }
+              }
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "association",
+                "include",
+                "extend",
+                "generalization"
+              ]
+            },
+            "condition": {
+              "type": "string",
+              "minLength": 0,
+              "maxLength": 2000
+            }
+          }
+        }
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200,
+        "description": "Optional visible export title; diagram name remains the unique project identity."
+      }
+    }
+  }
+}

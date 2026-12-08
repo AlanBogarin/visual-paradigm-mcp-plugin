@@ -1,0 +1,51 @@
+{
+  "specification": "passed",
+  "diagrams": [
+    {
+      "models": 32,
+      "diagram": "Referencia - Diagrama de Actividades - Reserva de Pasajes",
+      "status": "passed"
+    },
+    {
+      "models": 42,
+      "diagram": "Referencia - Diagrama de Actividades - Registrar una Venta POS",
+      "status": "passed"
+    },
+    {
+      "models": 12,
+      "diagram": "Referencia - Diagrama de Clases - Mantenimiento de Artículos",
+      "status": "passed"
+    },
+    {
+      "models": 13,
+      "diagram": "Referencia - Secuencia - Creación, Recursividad y Destrucción",
+      "status": "passed"
+    },
+    {
+      "models": 25,
+      "diagram": "Referencia - PROVEEDORES - ELIMINAR",
+      "status": "passed"
+    },
+    {
+      "models": 22,
+      "diagram": "Referencia - PROVEEDORES - MODIFICAR",
+      "status": "passed"
+    },
+    {
+      "models": 27,
+      "diagram": "Referencia - PROVEEDORES - NUEVO",
+      "status": "passed"
+    },
+    {
+      "models": 9,
+      "diagram": "Referencia - Caso de uso: Mantenimiento de Bancos",
+      "status": "passed"
+    },
+    {
+      "models": 11,
+      "diagram": "Referencia - Casos de Uso - Include, Extend y Generalización",
+      "status": "passed"
+    }
+  ],
+  "reopened": true
+}

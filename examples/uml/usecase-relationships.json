@@ -1,0 +1,160 @@
+{
+  "tool": "createUseCaseModel",
+  "spec": {
+    "name": "Casos de Uso - Include, Extend y Generalización",
+    "output": "",
+    "fontSize": 16,
+    "scale": 2,
+    "width": 1280,
+    "height": 830,
+    "nodes": [
+      {
+        "id": "order",
+        "name": "Hacer Pedido",
+        "kind": "usecase",
+        "x": 110,
+        "y": 150,
+        "w": 250,
+        "h": 90
+      },
+      {
+        "id": "urgent-order",
+        "name": "Hacer Pedido Urgente",
+        "kind": "usecase",
+        "x": 600,
+        "y": 150,
+        "w": 250,
+        "h": 90
+      },
+      {
+        "id": "track-order",
+        "name": "Seguir Pedido",
+        "kind": "usecase",
+        "x": 110,
+        "y": 480,
+        "w": 250,
+        "h": 90
+      },
+      {
+        "id": "validate",
+        "name": "Validar Usuario",
+        "kind": "usecase",
+        "x": 450,
+        "y": 480,
+        "w": 250,
+        "h": 90
+      },
+      {
+        "id": "password",
+        "name": "Comprobar clave",
+        "kind": "usecase",
+        "x": 940,
+        "y": 380,
+        "w": 250,
+        "h": 90
+      },
+      {
+        "id": "retina",
+        "name": "Examinar retina",
+        "kind": "usecase",
+        "x": 940,
+        "y": 650,
+        "w": 250,
+        "h": 90
+      }
+    ],
+    "edges": [
+      {
+        "id": "include-order",
+        "from": "order",
+        "to": "validate",
+        "kind": "include",
+        "name": "",
+        "points": [
+          [
+            235,
+            240
+          ],
+          [
+            450,
+            510
+          ]
+        ],
+        "labelX": 305,
+        "labelY": 310
+      },
+      {
+        "id": "include-track",
+        "from": "track-order",
+        "to": "validate",
+        "kind": "include",
+        "name": "",
+        "points": [
+          [
+            360,
+            525
+          ],
+          [
+            450,
+            525
+          ]
+        ],
+        "labelX": 340,
+        "labelY": 575
+      },
+      {
+        "id": "extend-urgent",
+        "from": "urgent-order",
+        "to": "order",
+        "kind": "extend",
+        "name": "",
+        "points": [
+          [
+            600,
+            195
+          ],
+          [
+            360,
+            195
+          ]
+        ],
+        "labelX": 425,
+        "labelY": 145
+      },
+      {
+        "id": "general-password",
+        "from": "password",
+        "to": "validate",
+        "kind": "generalization",
+        "name": "",
+        "points": [
+          [
+            940,
+            425
+          ],
+          [
+            700,
+            510
+          ]
+        ]
+      },
+      {
+        "id": "general-retina",
+        "from": "retina",
+        "to": "validate",
+        "kind": "generalization",
+        "name": "",
+        "points": [
+          [
+            940,
+            695
+          ],
+          [
+            700,
+            540
+          ]
+        ]
+      }
+    ]
+  }
+}

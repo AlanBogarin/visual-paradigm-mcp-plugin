@@ -7,7 +7,7 @@ set -e # Exit on any error
 
 # Configuration
 PLUGIN_NAME="visual-paradigm-mcp-plugin"
-PLUGIN_VERSION="0.1.0"
+PLUGIN_VERSION="0.3.0"
 MAVEN_OPTS="-Xmx1g"
 VP_PLUGINS_DIR="${HOME}/.config/VisualParadigm/plugins"
 

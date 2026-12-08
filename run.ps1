@@ -2,7 +2,8 @@ param(
     [ValidateSet('build', 'test', 'package', 'format', 'validate', 'all')]
     [string]$Command = 'package',
     [string]$VpHome = 'C:\Program Files\Visual Paradigm CE 18.1',
-    [string]$Maven = 'mvn.cmd'
+    [string]$Maven = 'mvn.cmd',
+    [switch]$Offline
 )
 
 $ErrorActionPreference = 'Stop'
@@ -25,7 +26,8 @@ $goals = @(switch ($Command) {
 })
 Push-Location $PSScriptRoot
 try {
-    & $Maven '--batch-mode' '-U' "-Dmaven.repo.local=$PSScriptRoot\.m2" "-Dvp.lib.dir=$VpHome\lib" @goals
+    $resolution = if ($Offline) { '-o' } else { '-U' }
+    & $Maven '--batch-mode' $resolution "-Dmaven.repo.local=$PSScriptRoot\.m2" "-Dvp.lib.dir=$VpHome\lib" @goals
     if ($LASTEXITCODE -ne 0) { throw "Maven failed with exit code $LASTEXITCODE" }
 } finally {
     Pop-Location

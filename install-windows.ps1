@@ -8,6 +8,10 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$runningVp = @(Get-Process -Name 'Visual Paradigm' -ErrorAction SilentlyContinue)
+if ($runningVp.Count -gt 0) {
+    throw "Close all Visual Paradigm instances before installing (running PID: $($runningVp.Id -join ', ')). The loaded plugin JAR must not be replaced while a workspace is open."
+}
 if (-not $PSBoundParameters.ContainsKey('PackageRoot') -and (Test-Path -LiteralPath (Join-Path $PSScriptRoot 'plugin.xml'))) {
     $PackageRoot = $PSScriptRoot
 }

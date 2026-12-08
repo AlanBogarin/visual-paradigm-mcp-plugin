@@ -1,0 +1,436 @@
+{
+  "useCaseId": "bank-maintenance",
+  "description": "Administrar bancos y consultar, buscar, paginar o exportar su información.",
+  "actors": [
+    "Auxiliar Administrativo"
+  ],
+  "preconditions": [
+    "Sesión iniciada.",
+    "Acceso a Mantenimiento de Bancos habilitado.",
+    "Sistema disponible.",
+    "Banco seleccionado existente para modificar/eliminar."
+  ],
+  "businessRules": [
+    "Banco obligatorio; Dirección y Teléfono opcionales.",
+    "No duplicar nombre; al modificar se permite conservar el del mismo registro.",
+    "Verificar integridad referencial antes de confirmar y eliminar."
+  ],
+  "basicFlows": [
+    {
+      "id": "A",
+      "name": "Nuevo Banco",
+      "steps": [
+        {
+          "id": "A.1",
+          "text": "Acceder a Mantenimiento de Bancos."
+        },
+        {
+          "id": "A.2",
+          "text": "Mostrar Bancos con registros existentes."
+        },
+        {
+          "id": "A.3",
+          "text": "Seleccionar Nuevo banco."
+        },
+        {
+          "id": "A.4",
+          "text": "Mostrar ventana Nuevo Banco."
+        },
+        {
+          "id": "A.5",
+          "text": "Mostrar campos Banco, Dirección y Teléfono."
+        },
+        {
+          "id": "A.6",
+          "text": "Ingresar nombre del banco."
+        },
+        {
+          "id": "A.7",
+          "text": "Ingresar opcionalmente dirección y teléfono."
+        },
+        {
+          "id": "A.8",
+          "text": "Seleccionar Guardar."
+        },
+        {
+          "id": "A.9",
+          "text": "Verificar Banco obligatorio."
+        },
+        {
+          "id": "A.10",
+          "text": "Verificar nombre no duplicado."
+        },
+        {
+          "id": "A.11",
+          "text": "Registrar nuevo banco."
+        },
+        {
+          "id": "A.12",
+          "text": "Informar operación correcta."
+        },
+        {
+          "id": "A.13",
+          "text": "Actualizar lista de bancos."
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Modificar Banco",
+      "steps": [
+        {
+          "id": "B.1",
+          "text": "Localizar banco en la lista."
+        },
+        {
+          "id": "B.2",
+          "text": "Seleccionar Modificar del banco."
+        },
+        {
+          "id": "B.3",
+          "text": "Mostrar Editar banco con datos actuales."
+        },
+        {
+          "id": "B.4",
+          "text": "Mostrar Banco, Dirección y Teléfono."
+        },
+        {
+          "id": "B.5",
+          "text": "Modificar datos."
+        },
+        {
+          "id": "B.6",
+          "text": "Seleccionar Actualizar."
+        },
+        {
+          "id": "B.7",
+          "text": "Verificar Banco obligatorio."
+        },
+        {
+          "id": "B.8",
+          "text": "Comprobar que el nombre no pertenece a otro banco."
+        },
+        {
+          "id": "B.9",
+          "text": "Actualizar datos."
+        },
+        {
+          "id": "B.10",
+          "text": "Informar modificación correcta."
+        },
+        {
+          "id": "B.11",
+          "text": "Actualizar lista de bancos."
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Eliminar Banco",
+      "steps": [
+        {
+          "id": "C.1",
+          "text": "Localizar banco."
+        },
+        {
+          "id": "C.2",
+          "text": "Seleccionar Eliminar del registro."
+        },
+        {
+          "id": "C.3",
+          "text": "Mostrar Eliminar banco con Banco, Dirección y Teléfono."
+        },
+        {
+          "id": "C.4",
+          "text": "Verificar datos y seleccionar Eliminar."
+        },
+        {
+          "id": "C.5",
+          "text": "Verificar integridad referencial."
+        },
+        {
+          "id": "C.6",
+          "text": "Comprobar relaciones con registros en otras tablas."
+        },
+        {
+          "id": "C.7",
+          "text": "Si no tiene relaciones, pedir confirmación e informar que no se puede deshacer."
+        },
+        {
+          "id": "C.8",
+          "text": "Seleccionar Sí para confirmar."
+        },
+        {
+          "id": "C.9",
+          "text": "Eliminar banco."
+        },
+        {
+          "id": "C.10",
+          "text": "Informar operación correcta."
+        },
+        {
+          "id": "C.11",
+          "text": "Actualizar lista de bancos."
+        },
+        {
+          "id": "C.12",
+          "text": "Finalizar eliminación."
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Consultar Bancos",
+      "steps": [
+        {
+          "id": "D.1",
+          "text": "Acceder a Mantenimiento de Bancos."
+        },
+        {
+          "id": "D.2",
+          "text": "Consultar bancos registrados."
+        },
+        {
+          "id": "D.3",
+          "text": "Mostrar Bancos."
+        },
+        {
+          "id": "D.4",
+          "text": "Mostrar Banco, Dirección, Teléfono, Última acción por y Acciones."
+        },
+        {
+          "id": "D.5",
+          "text": "Seleccionar cantidad de registros por página."
+        },
+        {
+          "id": "D.6",
+          "text": "Usar Buscar."
+        },
+        {
+          "id": "D.7",
+          "text": "Filtrar según criterio."
+        },
+        {
+          "id": "D.8",
+          "text": "Recorrer páginas."
+        },
+        {
+          "id": "D.9",
+          "text": "Seleccionar Excel opcionalmente."
+        },
+        {
+          "id": "D.10",
+          "text": "Generar información en Excel."
+        },
+        {
+          "id": "D.11",
+          "text": "Seleccionar PDF opcionalmente."
+        },
+        {
+          "id": "D.12",
+          "text": "Generar información en PDF."
+        },
+        {
+          "id": "D.13",
+          "text": "Seleccionar Imprimir opcionalmente."
+        },
+        {
+          "id": "D.14",
+          "text": "Preparar impresión."
+        },
+        {
+          "id": "D.15",
+          "text": "Mantener consulta disponible."
+        }
+      ]
+    }
+  ],
+  "alternativeFlows": [
+    {
+      "id": "FA1",
+      "name": "Campo Banco incompleto",
+      "originStepIds": [
+        "A.9",
+        "B.7"
+      ],
+      "originPhase": "",
+      "steps": [
+        "Detectar Banco vacío.",
+        "Informar que Banco es obligatorio.",
+        "No guardar ni actualizar.",
+        "Mantener ventana abierta.",
+        "Completar Banco.",
+        "Continuar validación correspondiente."
+      ],
+      "outcome": "Validación correspondiente; no se da paso exacto."
+    },
+    {
+      "id": "FA2",
+      "name": "Banco duplicado al crear",
+      "originStepIds": [
+        "A.10"
+      ],
+      "originPhase": "",
+      "steps": [
+        "Detectar nombre existente.",
+        "Informar duplicado.",
+        "No guardar.",
+        "Mantener Nuevo Banco abierto.",
+        "Permitir corregir nombre o cancelar.",
+        "Si corrige, volver a A.8."
+      ],
+      "outcome": "return; cancel",
+      "returnStepId": "A.8"
+    },
+    {
+      "id": "FA3",
+      "name": "Banco duplicado al modificar",
+      "originStepIds": [
+        "B.8"
+      ],
+      "originPhase": "",
+      "steps": [
+        "Detectar nombre perteneciente a otro banco.",
+        "Informar duplicado.",
+        "No actualizar.",
+        "Mantener Editar banco abierto.",
+        "Permitir corregir o cancelar.",
+        "Si corrige, volver a B.6."
+      ],
+      "outcome": "return; cancel",
+      "returnStepId": "B.6"
+    },
+    {
+      "id": "FA4",
+      "name": "Banco relacionado con otros registros",
+      "originStepIds": [
+        "C.5"
+      ],
+      "originPhase": "",
+      "steps": [
+        "Comprobar integridad referencial.",
+        "Detectar uno o más registros relacionados.",
+        "Impedir eliminación.",
+        "Informar que está utilizado o relacionado.",
+        "Conservar banco sin cambios.",
+        "Mantener ventana o volver a lista.",
+        "Finalizar eliminación."
+      ],
+      "outcome": "terminate"
+    },
+    {
+      "id": "FA5",
+      "name": "Búsqueda sin resultados",
+      "originStepIds": [],
+      "originPhase": "Durante la consulta; paso no especificado.",
+      "steps": [
+        "Ingresar criterio.",
+        "Realizar búsqueda.",
+        "No encontrar coincidencias.",
+        "Mostrar lista sin coincidencias.",
+        "Modificar o quitar criterio.",
+        "Consultar otra vez."
+      ],
+      "outcome": "Repetir consulta; no se da paso exacto."
+    }
+  ],
+  "postconditions": [
+    {
+      "outcome": "create-success",
+      "text": "Banco almacenado y disponible; lista actualizada y último usuario identificado."
+    },
+    {
+      "outcome": "update-success",
+      "text": "Datos reemplazados; lista actualizada y último usuario identificado."
+    },
+    {
+      "outcome": "delete-success",
+      "text": "Banco deja de aparecer y se actualiza la lista."
+    },
+    {
+      "outcome": "query",
+      "text": "Datos sin cambios; consulta, búsqueda, paginación y exportación disponibles."
+    },
+    {
+      "outcome": "failure-or-cancel",
+      "text": "Conservar datos anteriores sin cambios."
+    }
+  ],
+  "tables": [
+    {
+      "name": "Bancos",
+      "purpose": "Datos de entidades bancarias: nombre, dirección y teléfono."
+    },
+    {
+      "name": "Usuarios",
+      "purpose": "Usuarios autorizados y responsable de la última acción."
+    }
+  ],
+  "interfaces": [
+    {
+      "name": "Bancos",
+      "fields": [],
+      "controls": [
+        "Nuevo banco",
+        "Buscar",
+        "Mostrar registros",
+        "Paginación",
+        "Excel",
+        "PDF",
+        "Imprimir",
+        "Columnas",
+        "Modificar",
+        "Eliminar"
+      ],
+      "reference": "BANK, página 4"
+    },
+    {
+      "name": "Nuevo banco",
+      "fields": [
+        "Banco",
+        "Dirección",
+        "Teléfono"
+      ],
+      "controls": [
+        "Cancelar",
+        "Guardar"
+      ],
+      "reference": "BANK, página 5"
+    },
+    {
+      "name": "Editar banco",
+      "fields": [
+        "Banco",
+        "Dirección",
+        "Teléfono"
+      ],
+      "controls": [
+        "Cancelar",
+        "Actualizar"
+      ],
+      "reference": "BANK, página 5"
+    },
+    {
+      "name": "Eliminar banco",
+      "fields": [
+        "Banco",
+        "Dirección",
+        "Teléfono"
+      ],
+      "controls": [
+        "Cancelar",
+        "Eliminar"
+      ],
+      "reference": "BANK, página 5"
+    },
+    {
+      "name": "PuntoSoft: confirmación de eliminación",
+      "fields": [],
+      "controls": [
+        "SÍ",
+        "NO"
+      ],
+      "reference": "BANK, página 5"
+    }
+  ]
+}

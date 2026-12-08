@@ -1,0 +1,412 @@
+{
+  "name": "Referencia - Diagrama de Actividades - Registrar una Venta POS",
+  "output": "C:\\Users\\viktor\\Alan\\github\\visual-paradigm-mcp-plugin\\output\\uml\\reference-final\\activity-pos.png",
+  "fontSize": 16,
+  "scale": 2,
+  "laneWidth": 460,
+  "partitions": [
+    {
+      "id": "cashier",
+      "name": "Cajero"
+    },
+    {
+      "id": "pos",
+      "name": "Sistema POS"
+    },
+    {
+      "id": "customer",
+      "name": "Cliente"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "name": "",
+      "kind": "initial",
+      "partitionId": "cashier",
+      "row": 0
+    },
+    {
+      "id": "scan",
+      "name": "Escanear producto(s)",
+      "kind": "action",
+      "partitionId": "cashier",
+      "row": 1
+    },
+    {
+      "id": "quantity",
+      "name": "Ingresar cantidad",
+      "kind": "action",
+      "partitionId": "cashier",
+      "row": 2
+    },
+    {
+      "id": "subtotal",
+      "name": "Calcular subtotal",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 2
+    },
+    {
+      "id": "stock",
+      "name": "¿Hay stock?",
+      "kind": "decision",
+      "partitionId": "pos",
+      "row": 3
+    },
+    {
+      "id": "stock-error",
+      "name": "Mostrar mensaje \"Stock insuficiente\"",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 4,
+      "x": 510,
+      "w": 190
+    },
+    {
+      "id": "cancel",
+      "name": "Finalizar / cancelar venta",
+      "kind": "action",
+      "partitionId": "cashier",
+      "row": 6
+    },
+    {
+      "id": "end-cancel",
+      "name": "",
+      "kind": "final",
+      "partitionId": "cashier",
+      "row": 7
+    },
+    {
+      "id": "total",
+      "name": "Mostrar total",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 4,
+      "x": 750,
+      "w": 180
+    },
+    {
+      "id": "request-payment",
+      "name": "Solicitar pago",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 5
+    },
+    {
+      "id": "pay",
+      "name": "Cliente paga (con tarjeta, efectivo, etc.)",
+      "kind": "action",
+      "partitionId": "customer",
+      "row": 5
+    },
+    {
+      "id": "record-payment",
+      "name": "Registrar pago",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 6
+    },
+    {
+      "id": "approved",
+      "name": "¿Pago aprobado?",
+      "kind": "decision",
+      "partitionId": "pos",
+      "row": 7
+    },
+    {
+      "id": "reject",
+      "name": "Informar rechazo y elegir otro medio de pago",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 8
+    },
+    {
+      "id": "record-sale",
+      "name": "Registrar venta",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 9
+    },
+    {
+      "id": "inventory",
+      "name": "Actualizar inventario",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 10
+    },
+    {
+      "id": "receipt",
+      "name": "Emitir comprobante",
+      "kind": "action",
+      "partitionId": "pos",
+      "row": 11
+    },
+    {
+      "id": "deliver",
+      "name": "Entregar comprobante al cliente",
+      "kind": "action",
+      "partitionId": "customer",
+      "row": 11
+    },
+    {
+      "id": "end-success",
+      "name": "",
+      "kind": "final",
+      "partitionId": "customer",
+      "row": 12
+    }
+  ],
+  "edges": [
+    {
+      "id": "pos-sale-f01",
+      "from": "start",
+      "to": "scan",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f02",
+      "from": "scan",
+      "to": "quantity",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f03",
+      "from": "quantity",
+      "to": "subtotal",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f04",
+      "from": "subtotal",
+      "to": "stock",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f05",
+      "from": "stock",
+      "to": "stock-error",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          610,
+          570
+        ],
+        [
+          560,
+          570
+        ],
+        [
+          560,
+          645
+        ]
+      ],
+      "labelX": 510,
+      "labelY": 590,
+      "guard": "[no]"
+    },
+    {
+      "id": "pos-sale-f06",
+      "from": "stock-error",
+      "to": "cancel",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          510,
+          687
+        ],
+        [
+          470,
+          687
+        ],
+        [
+          470,
+          929
+        ],
+        [
+          390,
+          929
+        ]
+      ]
+    },
+    {
+      "id": "pos-sale-f07",
+      "from": "cancel",
+      "to": "end-cancel",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f08",
+      "from": "stock",
+      "to": "total",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          850,
+          570
+        ],
+        [
+          870,
+          570
+        ],
+        [
+          870,
+          645
+        ]
+      ],
+      "labelX": 878,
+      "labelY": 585,
+      "guard": "[sí]"
+    },
+    {
+      "id": "pos-sale-f09",
+      "from": "total",
+      "to": "request-payment",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f10",
+      "from": "request-payment",
+      "to": "pay",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f11",
+      "from": "pay",
+      "to": "record-payment",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f12",
+      "from": "record-payment",
+      "to": "approved",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f13",
+      "from": "approved",
+      "to": "reject",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          610,
+          1070
+        ],
+        [
+          560,
+          1070
+        ],
+        [
+          560,
+          1187
+        ],
+        [
+          610,
+          1187
+        ]
+      ],
+      "labelX": 510,
+      "labelY": 1095,
+      "guard": "[no]"
+    },
+    {
+      "id": "pos-sale-f14",
+      "from": "reject",
+      "to": "request-payment",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          730,
+          1209
+        ],
+        [
+          730,
+          1235
+        ],
+        [
+          480,
+          1235
+        ],
+        [
+          480,
+          801
+        ],
+        [
+          610,
+          801
+        ]
+      ]
+    },
+    {
+      "id": "pos-sale-f15",
+      "from": "approved",
+      "to": "record-sale",
+      "kind": "controlFlow",
+      "name": "",
+      "points": [
+        [
+          850,
+          1070
+        ],
+        [
+          910,
+          1070
+        ],
+        [
+          910,
+          1301
+        ],
+        [
+          850,
+          1301
+        ]
+      ],
+      "labelX": 920,
+      "labelY": 1080,
+      "guard": "[sí]"
+    },
+    {
+      "id": "pos-sale-f16",
+      "from": "record-sale",
+      "to": "inventory",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f17",
+      "from": "inventory",
+      "to": "receipt",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f18",
+      "from": "receipt",
+      "to": "deliver",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "pos-sale-f19",
+      "from": "deliver",
+      "to": "end-success",
+      "kind": "controlFlow",
+      "name": ""
+    }
+  ],
+  "title": "Diagrama de Actividades - Registrar una Venta POS"
+}

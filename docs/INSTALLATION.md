@@ -11,7 +11,7 @@ This fork runs an MCP server inside Visual Paradigm. Codex connects to
 | Visual Paradigm | Community Edition 18.1 |
 | Visual Paradigm Java runtime | Java 11 bundled with the application |
 | Build | JDK 21, targeting Java 11 |
-| Tests | 21 automated tests and all five MCP tools exercised in the running application |
+| Tests | 47 automated tests; thirteen discovered tools and nine native UML examples with model readback and PNG rendering |
 
 Building requires **JDK 11 or later**, Maven and a Visual Paradigm installation
 containing `lib/openapi.jar`. The JRE bundled with Visual Paradigm can run the
@@ -47,6 +47,10 @@ Linux and macOS have not been validated in this fork; the Bash helper retains Li
 The installer copies the plugin to
 `%APPDATA%\VisualParadigm\plugins\visual-paradigm-mcp-plugin`.
 It does not modify the Visual Paradigm installation in `Program Files` or change its Java runtime.
+It refuses to change plugin files while a Visual Paradigm process is running.
+Wait for the previous process to exit before installing, then open the application
+once. If the workspace is already open, use that instance; do not delete its lock
+files or start another instance against the same workspace.
 
 Installer options:
 
@@ -122,7 +126,7 @@ With Visual Paradigm open and the plugin loaded:
 .\examples\Test-McpConnection.ps1
 ```
 
-This mode only initializes MCP, checks `ping` and lists the five tools.
+This mode only initializes MCP, checks `ping` and lists the thirteen tools.
 To create an example in the open project, choose a diagram name that does not already exist:
 
 ```powershell

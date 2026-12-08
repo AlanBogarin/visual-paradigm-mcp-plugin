@@ -1,0 +1,225 @@
+{
+  "name": "Referencia - Diagrama de Actividades - Reserva de Pasajes",
+  "output": "C:\\Users\\viktor\\Alan\\github\\visual-paradigm-mcp-plugin\\output\\uml\\reference-final\\activity-airline.png",
+  "fontSize": 16,
+  "scale": 2,
+  "partitions": [
+    {
+      "id": "passenger",
+      "name": "PASAJERO"
+    },
+    {
+      "id": "seller",
+      "name": "VENDEDOR"
+    },
+    {
+      "id": "airline",
+      "name": "AEROLÍNEA"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "name": "",
+      "kind": "initial",
+      "partitionId": "passenger",
+      "row": 0
+    },
+    {
+      "id": "request",
+      "name": "Solicitar Pasaje",
+      "kind": "action",
+      "partitionId": "passenger",
+      "row": 1
+    },
+    {
+      "id": "check",
+      "name": "Verificar existencia del vuelo",
+      "kind": "action",
+      "partitionId": "seller",
+      "row": 1
+    },
+    {
+      "id": "details",
+      "name": "Dar Detalles del vuelo",
+      "kind": "action",
+      "partitionId": "airline",
+      "row": 1
+    },
+    {
+      "id": "options",
+      "name": "Informar alternativas y precios",
+      "kind": "action",
+      "partitionId": "seller",
+      "row": 2
+    },
+    {
+      "id": "select",
+      "name": "Seleccionar vuelo",
+      "kind": "action",
+      "partitionId": "passenger",
+      "row": 2
+    },
+    {
+      "id": "fork",
+      "name": "",
+      "kind": "fork",
+      "partitionId": "seller",
+      "row": 3
+    },
+    {
+      "id": "request-payment",
+      "name": "Solicitar Pago",
+      "kind": "action",
+      "partitionId": "seller",
+      "row": 4,
+      "x": 450,
+      "w": 170
+    },
+    {
+      "id": "pay",
+      "name": "Pagar pasaje",
+      "kind": "action",
+      "partitionId": "passenger",
+      "row": 5
+    },
+    {
+      "id": "reserve",
+      "name": "Reservar plazas",
+      "kind": "action",
+      "partitionId": "seller",
+      "row": 4,
+      "x": 650,
+      "w": 170
+    },
+    {
+      "id": "confirm",
+      "name": "Confirmar plaza reservada",
+      "kind": "action",
+      "partitionId": "airline",
+      "row": 5
+    },
+    {
+      "id": "join",
+      "name": "",
+      "kind": "join",
+      "partitionId": "seller",
+      "row": 6
+    },
+    {
+      "id": "ticket",
+      "name": "Emitir Tiquete",
+      "kind": "action",
+      "partitionId": "seller",
+      "row": 7
+    },
+    {
+      "id": "end",
+      "name": "",
+      "kind": "final",
+      "partitionId": "seller",
+      "row": 8
+    }
+  ],
+  "edges": [
+    {
+      "id": "airline-f01",
+      "from": "start",
+      "to": "request",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f02",
+      "from": "request",
+      "to": "check",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f03",
+      "from": "check",
+      "to": "details",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f04",
+      "from": "details",
+      "to": "options",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f05",
+      "from": "options",
+      "to": "select",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f06",
+      "from": "select",
+      "to": "fork",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f07",
+      "from": "fork",
+      "to": "request-payment",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f08",
+      "from": "request-payment",
+      "to": "pay",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f09",
+      "from": "fork",
+      "to": "reserve",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f10",
+      "from": "reserve",
+      "to": "confirm",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f11",
+      "from": "pay",
+      "to": "join",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f12",
+      "from": "confirm",
+      "to": "join",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f13",
+      "from": "join",
+      "to": "ticket",
+      "kind": "controlFlow",
+      "name": ""
+    },
+    {
+      "id": "airline-f14",
+      "from": "ticket",
+      "to": "end",
+      "kind": "controlFlow",
+      "name": ""
+    }
+  ],
+  "title": "Diagrama de Actividades - Reserva de Pasajes"
+}

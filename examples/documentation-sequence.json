@@ -1,0 +1,20 @@
+{
+  "name": "Sequence - save order only",
+  "output": "",
+  "width": 1000,
+  "height": 600,
+  "nodes": [
+    {"id": "user", "text": "User", "x": 70, "y": 40, "w": 180, "h": 60, "fill": "#DBEAFE", "bold": true},
+    {"id": "api", "text": "Order API", "x": 410, "y": 40, "w": 180, "h": 60, "fill": "#DBEAFE", "bold": true},
+    {"id": "db", "text": "Database", "x": 750, "y": 40, "w": 180, "h": 60, "fill": "#DBEAFE", "bold": true}
+  ],
+  "edges": [
+    {"from": "user", "to": "user", "points": [[160,100],[160,550]], "dashed": true, "arrow": false},
+    {"from": "api", "to": "api", "points": [[500,100],[500,550]], "dashed": true, "arrow": false},
+    {"from": "db", "to": "db", "points": [[840,100],[840,550]], "dashed": true, "arrow": false},
+    {"from": "user", "to": "api", "text": "1. Submit order", "points": [[160,180],[500,180]]},
+    {"from": "api", "to": "db", "text": "2. Insert validated data", "points": [[500,280],[840,280]]},
+    {"from": "db", "to": "api", "text": "3. Order ID", "points": [[840,380],[500,380]], "dashed": true},
+    {"from": "api", "to": "user", "text": "4. Confirmation", "points": [[500,480],[160,480]], "dashed": true}
+  ]
+}

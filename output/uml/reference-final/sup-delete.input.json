@@ -1,0 +1,188 @@
+{
+  "name": "Referencia - PROVEEDORES - ELIMINAR",
+  "output": "C:\\Users\\viktor\\Alan\\github\\visual-paradigm-mcp-plugin\\output\\uml\\reference-final\\sup-delete.png",
+  "fontSize": 16,
+  "scale": 2,
+  "width": 2280,
+  "nodes": [
+    {
+      "id": "actor",
+      "name": "Codificador",
+      "kind": "actor"
+    },
+    {
+      "id": "providers",
+      "name": ": iProveedores",
+      "kind": "lifeline"
+    },
+    {
+      "id": "new",
+      "name": ": iNuevo",
+      "kind": "lifeline"
+    },
+    {
+      "id": "edit",
+      "name": ": iModificar",
+      "kind": "lifeline"
+    },
+    {
+      "id": "delete",
+      "name": ": iEliminar",
+      "kind": "lifeline"
+    },
+    {
+      "id": "connection",
+      "name": ": oConexion",
+      "kind": "lifeline"
+    }
+  ],
+  "edges": [
+    {
+      "id": "sup-delete-m01",
+      "from": "actor",
+      "to": "providers",
+      "kind": "call",
+      "name": "Seleccionar registro a eliminar",
+      "number": "1"
+    },
+    {
+      "id": "sup-delete-m02",
+      "from": "actor",
+      "to": "providers",
+      "kind": "call",
+      "name": "Clic en el botón Eliminar",
+      "number": "2"
+    },
+    {
+      "id": "sup-delete-m03",
+      "from": "providers",
+      "to": "delete",
+      "kind": "call",
+      "name": "Abrir ventana Eliminar",
+      "number": "2.1"
+    },
+    {
+      "id": "sup-delete-m04",
+      "from": "actor",
+      "to": "delete",
+      "kind": "call",
+      "name": "Clic en el botón Eliminar",
+      "number": "3"
+    },
+    {
+      "id": "sup-delete-m05",
+      "from": "delete",
+      "to": "delete",
+      "kind": "call",
+      "name": "MostrarRegistro()",
+      "number": "3.1"
+    },
+    {
+      "id": "sup-delete-m06",
+      "from": "delete",
+      "to": "connection",
+      "kind": "call",
+      "name": "Verificar integridad referencial",
+      "number": "3.2"
+    },
+    {
+      "id": "sup-delete-m07",
+      "from": "connection",
+      "to": "delete",
+      "kind": "reply",
+      "name": "Se puede eliminar",
+      "number": "3.2.1"
+    },
+    {
+      "id": "sup-delete-m08",
+      "from": "delete",
+      "to": "delete",
+      "kind": "call",
+      "name": "Confirmar la operación",
+      "number": "4"
+    },
+    {
+      "id": "sup-delete-m09",
+      "from": "delete",
+      "to": "connection",
+      "kind": "call",
+      "name": "EliminarRegistro()",
+      "number": "5"
+    },
+    {
+      "id": "sup-delete-m10",
+      "from": "connection",
+      "to": "delete",
+      "kind": "reply",
+      "name": "Registro eliminado",
+      "number": "5.1"
+    },
+    {
+      "id": "sup-delete-m11",
+      "from": "actor",
+      "to": "providers",
+      "kind": "delete",
+      "name": "Destroy",
+      "number": "6"
+    },
+    {
+      "id": "sup-delete-m12",
+      "from": "actor",
+      "to": "new",
+      "kind": "delete",
+      "name": "Destroy",
+      "number": "7"
+    },
+    {
+      "id": "sup-delete-m13",
+      "from": "actor",
+      "to": "edit",
+      "kind": "delete",
+      "name": "Destroy",
+      "number": "8"
+    },
+    {
+      "id": "sup-delete-m14",
+      "from": "actor",
+      "to": "delete",
+      "kind": "delete",
+      "name": "Destroy",
+      "number": "9"
+    },
+    {
+      "id": "sup-delete-m15",
+      "from": "actor",
+      "to": "connection",
+      "kind": "delete",
+      "name": "Destroy",
+      "number": "10"
+    }
+  ],
+  "activations": [
+    {
+      "id": "bar-1",
+      "participantId": "providers",
+      "start": 1,
+      "end": 10
+    },
+    {
+      "id": "bar-2",
+      "participantId": "delete",
+      "start": 3,
+      "end": 14
+    },
+    {
+      "id": "bar-3",
+      "participantId": "connection",
+      "start": 6,
+      "end": 15
+    },
+    {
+      "id": "actor-execution",
+      "participantId": "actor",
+      "start": 1,
+      "end": 15
+    }
+  ],
+  "title": "PROVEEDORES - ELIMINAR"
+}

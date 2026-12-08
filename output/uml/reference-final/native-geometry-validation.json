@@ -1,0 +1,17 @@
+{
+  "activityCoordinates": [
+    {
+      "template": "activity-airline",
+      "nodes": 14,
+      "coordinates": "passed"
+    },
+    {
+      "template": "activity-pos",
+      "nodes": 19,
+      "coordinates": "passed"
+    }
+  ],
+  "positiveNativeCaptions": 85,
+  "partitionHeaders": 6,
+  "compartments": 6
+}

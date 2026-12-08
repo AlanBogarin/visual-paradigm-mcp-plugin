@@ -1,0 +1,4025 @@
+{
+  "formatVersion": 1,
+  "kind": "reference-extraction",
+  "extractedOn": "2026-10-27",
+  "language": "es",
+  "runnableWithCurrentMcp": false,
+  "purpose": "Base de evidencia, requisitos y ejemplos normalizados para actualizar y verificar el MCP; no es el esquema de entrada de una herramienta.",
+  "pageNumbering": "posición física del PDF empezando en 1",
+  "identifierScopes": {
+    "sourceIds": "global al catálogo",
+    "requirementIds": "global al catálogo",
+    "fixtureIds": "global al catálogo",
+    "modelIds": "local al grafo de cada fixture",
+    "stepIds": "local a la especificación del caso de uso",
+    "participantIds": "compartidos por las vistas de supplierSequences"
+  },
+  "nativeModelingPolicy": {
+    "basis": "implementation-recommendation",
+    "description": "Las fuentes exigen contenido y notación, no una API ni modelos nativos. Crear modelos semánticos editables y verificarlos por lectura es la recomendación de este análisis para el plugin de VP."
+  },
+  "basisLegend": {
+    "observed": "Elemento, texto o relación visible en las referencias.",
+    "interpretation": "Lectura de un detalle simplificado o ambiguo; no debe tratarse como transcripción exacta.",
+    "implementation-recommendation": "Propuesta del análisis para implementar/verificar las capacidades observadas."
+  },
+  "sources": [
+    {
+      "id": "ACT",
+      "path": "references/DIAGRAMA DE ACTIVIDADES.pdf",
+      "sha256": "94c474f7069a1d9136cd0865d8e488b641167c107087466d18a4600c9e6323f2",
+      "reviewMethod": "texto y revisión visual",
+      "pageCount": 13
+    },
+    {
+      "id": "UC",
+      "path": "references/DIAGRAMA DE CASOS DE USO.pdf",
+      "sha256": "18655e01fac27a5fbb0d69789900379ba4a09caabf7e8fa310e72aa4be865ad9",
+      "reviewMethod": "texto y revisión visual",
+      "pageCount": 33
+    },
+    {
+      "id": "SEQ",
+      "path": "references/DIAGRAMA DE SECUENCIAS.pdf",
+      "sha256": "3914c6bd2b472febe691eb72e3a031a4b717cbcad2e17df8819db7a7323f184d",
+      "reviewMethod": "texto y revisión visual",
+      "pageCount": 10
+    },
+    {
+      "id": "BANK",
+      "path": "references/EJEMPLO - DIAGRAMA DE CASOS DE USO (CON ESPECIFICACION DE CASO DE USO) - Mantenimiento de Bancos - CU.pdf",
+      "sha256": "64799b1e1ed4bb4d30613d3af682e32fce18e2abe5b3994270ce23d0feee224c",
+      "reviewMethod": "texto y revisión visual",
+      "pageCount": 5
+    },
+    {
+      "id": "SUP",
+      "path": "references/EJEMPLO - DIAGRAMA DE SECUENCIAS.pdf",
+      "sha256": "908a7d42b4be3f4c2a078c76a09aaff3501ed63c6c30fee4a8b08299e7bb39fd",
+      "reviewMethod": "texto y revisión visual",
+      "pageCount": 4
+    },
+    {
+      "id": "CLS",
+      "path": "references/EJEMPLO - DIAGRAMA DE CLASES - Mantenimiento de Articulos (Clase).png",
+      "sha256": "396db7ab3b8411cc82d05d394aff261ba6c1ad75235ff8f684ca4c42f734cf0e",
+      "reviewMethod": "revisión visual",
+      "pixelSize": [
+        2586,
+        1795
+      ]
+    }
+  ],
+  "baseline": {
+    "basis": "inspección del árbol de trabajo local; no verificación de la instalación en ejecución",
+    "runtimeVerified": false,
+    "toolCount": 7,
+    "tools": [
+      "createUseCaseDiagram",
+      "addActor",
+      "addUseCase",
+      "addRelationship",
+      "generateReport",
+      "createDocumentationDiagram",
+      "saveDocumentationProject"
+    ],
+    "codeEvidence": [
+      {
+        "path": "src/main/java/com/brunnen/vp/usecase/mcp/McpServer.java",
+        "symbol": "toolDefinitions",
+        "finding": "Descubrimiento de siete herramientas."
+      },
+      {
+        "path": "src/main/java/com/brunnen/vp/usecase/mcp/UseCaseMcpToolsService.java",
+        "symbol": "addRelationship",
+        "finding": "Association/Include/Extend nativos; Extend adapta extremos internos de VP."
+      },
+      {
+        "path": "src/main/java/com/brunnen/vp/usecase/mcp/UseCaseMcpToolsService.java",
+        "symbol": "generateReport",
+        "finding": "Enumera modelos y relaciones; no incluye especificación narrativa."
+      },
+      {
+        "path": "src/main/java/com/brunnen/vp/usecase/mcp/DocumentationMcpToolsService.java",
+        "symbol": "create",
+        "finding": "Canvas de clase con formas tipadas y asociaciones genéricas; no clases con miembros ni mensajes de secuencia."
+      },
+      {
+        "path": "src/main/java/com/brunnen/vp/usecase/mcp/DocumentationRenderer.java",
+        "symbol": "edge",
+        "finding": "Flecha abierta opcional y línea continua/discontinua de presentación."
+      },
+      {
+        "path": "src/main/resources/documentation-schema.json",
+        "finding": "No hay participantes, atributos, operaciones, particiones ni multiplicidades como campos semánticos."
+      }
+    ],
+    "coverageLegend": {
+      "native": "La capacidad está expuesta como modelo nativo en el código.",
+      "presentation-only": "Se puede aproximar visualmente parte del requisito con el lienzo; no tiene semántica nativa completa.",
+      "partial": "Existe infraestructura o una parte, pero no cubre el requisito completo.",
+      "missing": "No está expuesto por las herramientas actuales."
+    }
+  },
+  "requirements": [
+    {
+      "id": "UC01",
+      "family": "useCase",
+      "title": "Actores, casos de uso y asociaciones nativos",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "native",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "sourceId": "BANK",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "acceptance": "Conservar participación muchos a muchos y roles externos; no crear actores dentro del límite del sistema."
+    },
+    {
+      "id": "UC02",
+      "family": "useCase",
+      "title": "Include y Extend con dirección y estereotipo correctos",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "native",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            15,
+            17
+          ]
+        },
+        {
+          "sourceId": "BANK",
+          "pages": [
+            1
+          ]
+        }
+      ],
+      "acceptance": "Include apunta al incluido; Extend apunta desde el que extiende al base. Mantener la adaptación interna de extremos de VP."
+    },
+    {
+      "id": "UC03",
+      "family": "useCase",
+      "title": "Generalización entre casos de uso",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            15,
+            17
+          ]
+        }
+      ],
+      "acceptance": "Comprobar clave y Examinar retina se especializan de Validar Usuario con triángulo hueco hacia el general."
+    },
+    {
+      "id": "UC04",
+      "family": "useCase",
+      "title": "Generalización de actores para roles de Usuario",
+      "priority": "P1",
+      "basis": "interpretation",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            20,
+            22
+          ]
+        }
+      ],
+      "acceptance": "Representar Administrador, Cajero y Auxiliar administrativo como roles especializados si se adopta esa interpretación de la figura."
+    },
+    {
+      "id": "UC05",
+      "family": "useCase",
+      "title": "Límite del sistema y metadatos de participación/extensión",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            9,
+            16,
+            17
+          ]
+        }
+      ],
+      "acceptance": "Separar contenedor, actor principal/secundario, condición y punto de extensión de las etiquetas de los modelos."
+    },
+    {
+      "id": "UC06",
+      "family": "useCaseSpecification",
+      "title": "Especificación de caso de uso con ocho secciones",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            12,
+            19,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "sourceId": "BANK",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "acceptance": "Guardar y recuperar nombre, descripción, actores, precondiciones, flujos, postcondiciones, tablas e interfaces vinculados al caso de uso."
+    },
+    {
+      "id": "UC07",
+      "family": "useCaseSpecification",
+      "title": "Flujos básicos múltiples y alternativas con retornos",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "BANK",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "sourceId": "UC",
+          "pages": [
+            23,
+            24,
+            25,
+            26,
+            27,
+            28
+          ]
+        }
+      ],
+      "acceptance": "Conservar pasos ordenados, alternativas con varios orígenes y destinos por paso o fase sin inventar números no suministrados."
+    },
+    {
+      "id": "UC08",
+      "family": "useCaseSpecification",
+      "title": "Tablas e interfaces como evidencia documental",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "BANK",
+          "pages": [
+            4,
+            5
+          ]
+        },
+        {
+          "sourceId": "UC",
+          "pages": [
+            30,
+            31
+          ]
+        }
+      ],
+      "acceptance": "Conservar nombres/propósitos de tablas y pantallas/campos/controles; no deducir esquema SQL ni exigir ejecutar el sistema documentado."
+    },
+    {
+      "id": "ACT01",
+      "family": "activity",
+      "title": "Diagrama nativo de actividades y flujos de control",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            3,
+            5,
+            6
+          ]
+        }
+      ],
+      "acceptance": "Crear nodos inicial/final y acciones unidos por flujos de control semánticos, no asociaciones genéricas."
+    },
+    {
+      "id": "ACT02",
+      "family": "activity",
+      "title": "Decisión, merge y guardas",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            5,
+            7,
+            11,
+            12
+          ]
+        }
+      ],
+      "acceptance": "Distinguir tipos aun compartiendo rombo y guardar guardas independientes de su texto visible."
+    },
+    {
+      "id": "ACT03",
+      "family": "activity",
+      "title": "Fork y join para concurrencia",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            5,
+            7,
+            10
+          ]
+        }
+      ],
+      "acceptance": "Pasajes abre pago/reserva en paralelo y espera ambos antes de emitir tiquete; no sustituir un merge por join."
+    },
+    {
+      "id": "ACT04",
+      "family": "activity",
+      "title": "Particiones por responsabilidad",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            4,
+            5,
+            8,
+            10,
+            12
+          ]
+        }
+      ],
+      "acceptance": "Crear carriles y pertenencia de acciones; admitir conexiones entre carriles."
+    },
+    {
+      "id": "ACT05",
+      "family": "activity",
+      "title": "Ciclos, cancelación y varios finales",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            11,
+            12
+          ]
+        }
+      ],
+      "acceptance": "POS vuelve a solicitar pago y tiene finales de cancelación y éxito; no imponer exactamente un final."
+    },
+    {
+      "id": "SEQ01",
+      "family": "sequence",
+      "title": "Participantes, líneas de vida y activaciones nativos",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "SEQ",
+          "pages": [
+            3,
+            4,
+            6
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "acceptance": "Conservar cabeceras, participantes inactivos presentes en la fuente, actor y activaciones como objetos del modelo."
+    },
+    {
+      "id": "SEQ02",
+      "family": "sequence",
+      "title": "Mensajes sincrónicos, asincrónicos y retornos",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "SEQ",
+          "pages": [
+            5
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "acceptance": "Distinguir tipos semánticos y puntas llena/abierta/discontinua; guardar orden temporal separado de numeración jerárquica."
+    },
+    {
+      "id": "SEQ03",
+      "family": "sequence",
+      "title": "Llamadas propias y activaciones anidadas",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "SEQ",
+          "pages": [
+            6,
+            7
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "acceptance": "Enrutar mensajes con origen igual a destino y representar la activación anidada de recursividad."
+    },
+    {
+      "id": "SEQ04",
+      "family": "sequence",
+      "title": "Creación y destrucción de objetos",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "SEQ",
+          "pages": [
+            8
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            4
+          ]
+        }
+      ],
+      "acceptance": "La creación inicia la línea de vida y la destrucción la termina con X; no enviar mensajes posteriores a un participante destruido."
+    },
+    {
+      "id": "SEQ05",
+      "family": "sequence",
+      "title": "Vistas por operación y numeración de mensajes",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "acceptance": "Conservar vista general y tres vistas independientes; las etiquetas 2.1.3 son cadenas y no determinan el orden por sí solas."
+    },
+    {
+      "id": "CLS01",
+      "family": "class",
+      "title": "Clases y atributos con visibilidad y tipo",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Leer cinco clases UML y 43 atributos, no solamente texto en rectángulos."
+    },
+    {
+      "id": "CLS02",
+      "family": "class",
+      "title": "Operaciones con parámetros y retorno",
+      "priority": "P0",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Leer 34 operaciones; conservar visibilidad, parámetros ordenados y tipos declarados, incluso anomalías de la fuente."
+    },
+    {
+      "id": "CLS03",
+      "family": "class",
+      "title": "Asociaciones, dependencias y multiplicidad por extremo",
+      "priority": "P1",
+      "basis": "observed",
+      "currentCoverage": "presentation-only",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Crear tres asociaciones 1 a 0..* y cuatro dependencias hacia conexion con sus nombres y extremos."
+    },
+    {
+      "id": "DOC01",
+      "family": "crossCutting",
+      "title": "IDs estables y lectura semántica",
+      "priority": "P0",
+      "basis": "implementation-recommendation",
+      "currentCoverage": "partial",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            11
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Distinguir acciones con texto repetido y comprobar por lectura los modelos creados; no resolver todo por nombre visible."
+    },
+    {
+      "id": "DOC02",
+      "family": "crossCutting",
+      "title": "Presentación legible y exportación por vista",
+      "priority": "P1",
+      "basis": "implementation-recommendation",
+      "currentCoverage": "partial",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            10,
+            11,
+            12
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Exportar cada vista sin solapamientos ni recortes y mantener estilos de flecha, compartimentos y multiplicidades."
+    },
+    {
+      "id": "DOC03",
+      "family": "crossCutting",
+      "title": "Guardar y reabrir proyecto conservando semántica",
+      "priority": "P0",
+      "basis": "implementation-recommendation",
+      "currentCoverage": "partial",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            13
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Verificar persistencia y lectura de los nuevos modelos tras reabrir .vpp; el guardado actual no prueba capacidades nuevas."
+    },
+    {
+      "id": "DOC04",
+      "family": "traceability",
+      "title": "Realización y vínculo de casos con colaboraciones",
+      "priority": "P2",
+      "basis": "observed",
+      "currentCoverage": "missing",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            13,
+            14
+          ]
+        }
+      ],
+      "acceptance": "Relacionar el caso de uso con su colaboración y sus vistas estática/dinámica sin inventar enlaces de dominio entre Bancos, Proveedores y Artículos."
+    },
+    {
+      "id": "DOC05",
+      "family": "crossCutting",
+      "title": "Validación y conservación de incidencias de fuente",
+      "priority": "P0",
+      "basis": "implementation-recommendation",
+      "currentCoverage": "partial",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            3,
+            11,
+            12
+          ]
+        },
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            4
+          ]
+        },
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "acceptance": "Rechazar referencias inválidas antes de mutar; conservar texto ambiguo con advertencias y separar observación de corrección propuesta."
+    }
+  ],
+  "fixtures": {
+    "bankMaintenance": {
+      "id": "bank-maintenance",
+      "name": "Mantenimiento de Bancos",
+      "evidence": [
+        {
+          "sourceId": "BANK",
+          "pages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "textMode": "resumen normalizado con números de paso conservados",
+      "diagram": {
+        "actors": [
+          {
+            "id": "bank-clerk",
+            "name": "Auxiliar Administrativo"
+          }
+        ],
+        "useCases": [
+          {
+            "id": "bank-maintenance",
+            "name": "Mantenimiento de Bancos"
+          },
+          {
+            "id": "bank-new",
+            "name": "Nuevo Banco"
+          },
+          {
+            "id": "bank-edit",
+            "name": "Modificar Banco"
+          },
+          {
+            "id": "bank-delete",
+            "name": "Eliminar Banco"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "Association",
+            "sourceId": "bank-clerk",
+            "targetId": "bank-maintenance"
+          },
+          {
+            "type": "Extend",
+            "sourceId": "bank-new",
+            "targetId": "bank-maintenance"
+          },
+          {
+            "type": "Extend",
+            "sourceId": "bank-edit",
+            "targetId": "bank-maintenance"
+          },
+          {
+            "type": "Extend",
+            "sourceId": "bank-delete",
+            "targetId": "bank-maintenance"
+          }
+        ],
+        "note": "Consultar Bancos es flujo textual; no aparece como óvalo separado en BANK p. 1."
+      },
+      "specification": {
+        "description": "Administrar bancos y consultar, buscar, paginar o exportar su información.",
+        "actorIds": [
+          "bank-clerk"
+        ],
+        "preconditions": [
+          "Sesión iniciada.",
+          "Acceso a Mantenimiento de Bancos habilitado.",
+          "Sistema disponible.",
+          "Banco seleccionado existente para modificar/eliminar."
+        ],
+        "basicFlows": [
+          {
+            "id": "A",
+            "name": "Nuevo Banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  1
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "id": "A.1",
+                "number": 1,
+                "summary": "Acceder a Mantenimiento de Bancos."
+              },
+              {
+                "id": "A.2",
+                "number": 2,
+                "summary": "Mostrar Bancos con registros existentes."
+              },
+              {
+                "id": "A.3",
+                "number": 3,
+                "summary": "Seleccionar Nuevo banco."
+              },
+              {
+                "id": "A.4",
+                "number": 4,
+                "summary": "Mostrar ventana Nuevo Banco."
+              },
+              {
+                "id": "A.5",
+                "number": 5,
+                "summary": "Mostrar campos Banco, Dirección y Teléfono."
+              },
+              {
+                "id": "A.6",
+                "number": 6,
+                "summary": "Ingresar nombre del banco."
+              },
+              {
+                "id": "A.7",
+                "number": 7,
+                "summary": "Ingresar opcionalmente dirección y teléfono."
+              },
+              {
+                "id": "A.8",
+                "number": 8,
+                "summary": "Seleccionar Guardar."
+              },
+              {
+                "id": "A.9",
+                "number": 9,
+                "summary": "Verificar Banco obligatorio."
+              },
+              {
+                "id": "A.10",
+                "number": 10,
+                "summary": "Verificar nombre no duplicado."
+              },
+              {
+                "id": "A.11",
+                "number": 11,
+                "summary": "Registrar nuevo banco."
+              },
+              {
+                "id": "A.12",
+                "number": 12,
+                "summary": "Informar operación correcta."
+              },
+              {
+                "id": "A.13",
+                "number": 13,
+                "summary": "Actualizar lista de bancos."
+              }
+            ]
+          },
+          {
+            "id": "B",
+            "name": "Modificar Banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  2
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "id": "B.1",
+                "number": 1,
+                "summary": "Localizar banco en la lista."
+              },
+              {
+                "id": "B.2",
+                "number": 2,
+                "summary": "Seleccionar Modificar del banco."
+              },
+              {
+                "id": "B.3",
+                "number": 3,
+                "summary": "Mostrar Editar banco con datos actuales."
+              },
+              {
+                "id": "B.4",
+                "number": 4,
+                "summary": "Mostrar Banco, Dirección y Teléfono."
+              },
+              {
+                "id": "B.5",
+                "number": 5,
+                "summary": "Modificar datos."
+              },
+              {
+                "id": "B.6",
+                "number": 6,
+                "summary": "Seleccionar Actualizar."
+              },
+              {
+                "id": "B.7",
+                "number": 7,
+                "summary": "Verificar Banco obligatorio."
+              },
+              {
+                "id": "B.8",
+                "number": 8,
+                "summary": "Comprobar que el nombre no pertenece a otro banco."
+              },
+              {
+                "id": "B.9",
+                "number": 9,
+                "summary": "Actualizar datos."
+              },
+              {
+                "id": "B.10",
+                "number": 10,
+                "summary": "Informar modificación correcta."
+              },
+              {
+                "id": "B.11",
+                "number": 11,
+                "summary": "Actualizar lista de bancos."
+              }
+            ]
+          },
+          {
+            "id": "C",
+            "name": "Eliminar Banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  2
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "id": "C.1",
+                "number": 1,
+                "summary": "Localizar banco."
+              },
+              {
+                "id": "C.2",
+                "number": 2,
+                "summary": "Seleccionar Eliminar del registro."
+              },
+              {
+                "id": "C.3",
+                "number": 3,
+                "summary": "Mostrar Eliminar banco con Banco, Dirección y Teléfono."
+              },
+              {
+                "id": "C.4",
+                "number": 4,
+                "summary": "Verificar datos y seleccionar Eliminar."
+              },
+              {
+                "id": "C.5",
+                "number": 5,
+                "summary": "Verificar integridad referencial."
+              },
+              {
+                "id": "C.6",
+                "number": 6,
+                "summary": "Comprobar relaciones con registros en otras tablas."
+              },
+              {
+                "id": "C.7",
+                "number": 7,
+                "summary": "Si no tiene relaciones, pedir confirmación e informar que no se puede deshacer."
+              },
+              {
+                "id": "C.8",
+                "number": 8,
+                "summary": "Seleccionar Sí para confirmar."
+              },
+              {
+                "id": "C.9",
+                "number": 9,
+                "summary": "Eliminar banco."
+              },
+              {
+                "id": "C.10",
+                "number": 10,
+                "summary": "Informar operación correcta."
+              },
+              {
+                "id": "C.11",
+                "number": 11,
+                "summary": "Actualizar lista de bancos."
+              },
+              {
+                "id": "C.12",
+                "number": 12,
+                "summary": "Finalizar eliminación."
+              }
+            ]
+          },
+          {
+            "id": "D",
+            "name": "Consultar Bancos",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  2,
+                  3
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "id": "D.1",
+                "number": 1,
+                "summary": "Acceder a Mantenimiento de Bancos."
+              },
+              {
+                "id": "D.2",
+                "number": 2,
+                "summary": "Consultar bancos registrados."
+              },
+              {
+                "id": "D.3",
+                "number": 3,
+                "summary": "Mostrar Bancos."
+              },
+              {
+                "id": "D.4",
+                "number": 4,
+                "summary": "Mostrar Banco, Dirección, Teléfono, Última acción por y Acciones."
+              },
+              {
+                "id": "D.5",
+                "number": 5,
+                "summary": "Seleccionar cantidad de registros por página."
+              },
+              {
+                "id": "D.6",
+                "number": 6,
+                "summary": "Usar Buscar."
+              },
+              {
+                "id": "D.7",
+                "number": 7,
+                "summary": "Filtrar según criterio."
+              },
+              {
+                "id": "D.8",
+                "number": 8,
+                "summary": "Recorrer páginas."
+              },
+              {
+                "id": "D.9",
+                "number": 9,
+                "summary": "Seleccionar Excel opcionalmente."
+              },
+              {
+                "id": "D.10",
+                "number": 10,
+                "summary": "Generar información en Excel."
+              },
+              {
+                "id": "D.11",
+                "number": 11,
+                "summary": "Seleccionar PDF opcionalmente."
+              },
+              {
+                "id": "D.12",
+                "number": 12,
+                "summary": "Generar información en PDF."
+              },
+              {
+                "id": "D.13",
+                "number": 13,
+                "summary": "Seleccionar Imprimir opcionalmente."
+              },
+              {
+                "id": "D.14",
+                "number": 14,
+                "summary": "Preparar impresión."
+              },
+              {
+                "id": "D.15",
+                "number": 15,
+                "summary": "Mantener consulta disponible."
+              }
+            ]
+          }
+        ],
+        "alternativeFlows": [
+          {
+            "id": "FA1",
+            "name": "Campo Banco incompleto",
+            "origins": [
+              {
+                "stepId": "A.9"
+              },
+              {
+                "stepId": "B.7"
+              }
+            ],
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "summary": "Detectar Banco vacío."
+              },
+              {
+                "number": 2,
+                "summary": "Informar que Banco es obligatorio."
+              },
+              {
+                "number": 3,
+                "summary": "No guardar ni actualizar."
+              },
+              {
+                "number": 4,
+                "summary": "Mantener ventana abierta."
+              },
+              {
+                "number": 5,
+                "summary": "Completar Banco."
+              },
+              {
+                "number": 6,
+                "summary": "Continuar validación correspondiente."
+              }
+            ],
+            "outcomes": [
+              {
+                "kind": "resume-phase",
+                "stepId": null,
+                "description": "Validación correspondiente; no se da paso exacto."
+              }
+            ]
+          },
+          {
+            "id": "FA2",
+            "name": "Banco duplicado al crear",
+            "origins": [
+              {
+                "stepId": "A.10"
+              }
+            ],
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "summary": "Detectar nombre existente."
+              },
+              {
+                "number": 2,
+                "summary": "Informar duplicado."
+              },
+              {
+                "number": 3,
+                "summary": "No guardar."
+              },
+              {
+                "number": 4,
+                "summary": "Mantener Nuevo Banco abierto."
+              },
+              {
+                "number": 5,
+                "summary": "Permitir corregir nombre o cancelar."
+              },
+              {
+                "number": 6,
+                "summary": "Si corrige, volver a A.8."
+              }
+            ],
+            "outcomes": [
+              {
+                "kind": "return",
+                "stepId": "A.8",
+                "condition": "Corrige nombre"
+              },
+              {
+                "kind": "cancel",
+                "condition": "Cancela operación"
+              }
+            ]
+          },
+          {
+            "id": "FA3",
+            "name": "Banco duplicado al modificar",
+            "origins": [
+              {
+                "stepId": "B.8"
+              }
+            ],
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "summary": "Detectar nombre perteneciente a otro banco."
+              },
+              {
+                "number": 2,
+                "summary": "Informar duplicado."
+              },
+              {
+                "number": 3,
+                "summary": "No actualizar."
+              },
+              {
+                "number": 4,
+                "summary": "Mantener Editar banco abierto."
+              },
+              {
+                "number": 5,
+                "summary": "Permitir corregir o cancelar."
+              },
+              {
+                "number": 6,
+                "summary": "Si corrige, volver a B.6."
+              }
+            ],
+            "outcomes": [
+              {
+                "kind": "return",
+                "stepId": "B.6",
+                "condition": "Corrige nombre"
+              },
+              {
+                "kind": "cancel",
+                "condition": "Cancela operación"
+              }
+            ]
+          },
+          {
+            "id": "FA4",
+            "name": "Banco relacionado con otros registros",
+            "origins": [
+              {
+                "stepId": "C.5"
+              }
+            ],
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "summary": "Comprobar integridad referencial."
+              },
+              {
+                "number": 2,
+                "summary": "Detectar uno o más registros relacionados."
+              },
+              {
+                "number": 3,
+                "summary": "Impedir eliminación."
+              },
+              {
+                "number": 4,
+                "summary": "Informar que está utilizado o relacionado."
+              },
+              {
+                "number": 5,
+                "summary": "Conservar banco sin cambios."
+              },
+              {
+                "number": 6,
+                "summary": "Mantener ventana o volver a lista."
+              },
+              {
+                "number": 7,
+                "summary": "Finalizar eliminación."
+              }
+            ],
+            "outcomes": [
+              {
+                "kind": "terminate",
+                "preservesData": true
+              }
+            ]
+          },
+          {
+            "id": "FA5",
+            "name": "Búsqueda sin resultados",
+            "origins": [
+              {
+                "flowId": "D",
+                "stepId": null,
+                "description": "Durante la consulta; paso no especificado."
+              }
+            ],
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3,
+                  4
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "number": 1,
+                "summary": "Ingresar criterio."
+              },
+              {
+                "number": 2,
+                "summary": "Realizar búsqueda."
+              },
+              {
+                "number": 3,
+                "summary": "No encontrar coincidencias."
+              },
+              {
+                "number": 4,
+                "summary": "Mostrar lista sin coincidencias."
+              },
+              {
+                "number": 5,
+                "summary": "Modificar o quitar criterio."
+              },
+              {
+                "number": 6,
+                "summary": "Consultar otra vez."
+              }
+            ],
+            "outcomes": [
+              {
+                "kind": "resume-phase",
+                "stepId": null,
+                "description": "Repetir consulta; no se da paso exacto."
+              }
+            ]
+          }
+        ],
+        "businessRules": [
+          {
+            "id": "BANK-R1",
+            "summary": "Banco obligatorio; Dirección y Teléfono opcionales.",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  1,
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "id": "BANK-R2",
+            "summary": "No duplicar nombre; al modificar se permite conservar el del mismo registro.",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  3
+                ]
+              }
+            ]
+          },
+          {
+            "id": "BANK-R3",
+            "summary": "Verificar integridad referencial antes de confirmar y eliminar.",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  2,
+                  3
+                ]
+              }
+            ]
+          }
+        ],
+        "postconditions": [
+          {
+            "outcome": "create-success",
+            "summary": "Banco almacenado y disponible; lista actualizada y último usuario identificado."
+          },
+          {
+            "outcome": "update-success",
+            "summary": "Datos reemplazados; lista actualizada y último usuario identificado."
+          },
+          {
+            "outcome": "delete-success",
+            "summary": "Banco deja de aparecer y se actualiza la lista."
+          },
+          {
+            "outcome": "query",
+            "summary": "Datos sin cambios; consulta, búsqueda, paginación y exportación disponibles."
+          },
+          {
+            "outcome": "failure-or-cancel",
+            "summary": "Conservar datos anteriores sin cambios."
+          }
+        ],
+        "tables": [
+          {
+            "name": "Bancos",
+            "purpose": "Datos de entidades bancarias: nombre, dirección y teléfono."
+          },
+          {
+            "name": "Usuarios",
+            "purpose": "Usuarios autorizados y responsable de la última acción."
+          }
+        ],
+        "interfaces": [
+          {
+            "id": "bank-list",
+            "name": "Bancos",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  4
+                ]
+              }
+            ],
+            "columns": [
+              "Banco",
+              "Dirección",
+              "Teléfono",
+              "Última acción por",
+              "Acciones"
+            ],
+            "controls": [
+              "Nuevo banco",
+              "Buscar",
+              "Mostrar registros",
+              "Paginación",
+              "Excel",
+              "PDF",
+              "Imprimir",
+              "Columnas",
+              "Modificar",
+              "Eliminar"
+            ]
+          },
+          {
+            "id": "bank-create-dialog",
+            "name": "Nuevo banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  5
+                ]
+              }
+            ],
+            "fields": [
+              "Banco",
+              "Dirección",
+              "Teléfono"
+            ],
+            "controls": [
+              "Cancelar",
+              "Guardar"
+            ]
+          },
+          {
+            "id": "bank-edit-dialog",
+            "name": "Editar banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  5
+                ]
+              }
+            ],
+            "fields": [
+              "Banco",
+              "Dirección",
+              "Teléfono"
+            ],
+            "controls": [
+              "Cancelar",
+              "Actualizar"
+            ]
+          },
+          {
+            "id": "bank-delete-dialog",
+            "name": "Eliminar banco",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  5
+                ]
+              }
+            ],
+            "fields": [
+              "Banco",
+              "Dirección",
+              "Teléfono"
+            ],
+            "controls": [
+              "Cancelar",
+              "Eliminar"
+            ]
+          },
+          {
+            "id": "bank-confirm-dialog",
+            "name": "PuntoSoft: confirmación de eliminación",
+            "evidence": [
+              {
+                "sourceId": "BANK",
+                "pages": [
+                  5
+                ]
+              }
+            ],
+            "controls": [
+              "SÍ",
+              "NO"
+            ],
+            "irreversibleActionNotice": true
+          }
+        ]
+      }
+    },
+    "login": {
+      "id": "login",
+      "name": "Iniciar sesión",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ]
+        }
+      ],
+      "textMode": "resumen normalizado con números de paso conservados",
+      "description": "Acceso autenticado según rol con usuario y contraseña.",
+      "actors": [
+        "Administrador",
+        "Cajero",
+        "Auxiliar administrativo"
+      ],
+      "diagramRoleGrouping": {
+        "generalRole": "Usuario",
+        "basis": "interpretation",
+        "description": "La figura agrupa los tres roles hacia Usuario; notación de flechas simplificada."
+      },
+      "preconditions": [
+        "Usuario previamente registrado.",
+        "Cuenta activa.",
+        "Credenciales disponibles.",
+        "Sistema disponible."
+      ],
+      "basicFlow": {
+        "id": "LOGIN",
+        "steps": [
+          {
+            "id": "LOGIN.1",
+            "number": 1,
+            "summary": "Acceder a Iniciar sesión."
+          },
+          {
+            "id": "LOGIN.2",
+            "number": 2,
+            "summary": "Mostrar Usuario y Contraseña."
+          },
+          {
+            "id": "LOGIN.3",
+            "number": 3,
+            "summary": "Ingresar usuario."
+          },
+          {
+            "id": "LOGIN.4",
+            "number": 4,
+            "summary": "Ingresar contraseña."
+          },
+          {
+            "id": "LOGIN.5",
+            "number": 5,
+            "summary": "Seleccionar Ingresar."
+          },
+          {
+            "id": "LOGIN.6",
+            "number": 6,
+            "summary": "Verificar campos completos."
+          },
+          {
+            "id": "LOGIN.7",
+            "number": 7,
+            "summary": "Verificar usuario existente."
+          },
+          {
+            "id": "LOGIN.8",
+            "number": 8,
+            "summary": "Comprobar cuenta activa."
+          },
+          {
+            "id": "LOGIN.9",
+            "number": 9,
+            "summary": "Validar contraseña."
+          },
+          {
+            "id": "LOGIN.10",
+            "number": 10,
+            "summary": "Identificar tipo de usuario y permisos."
+          },
+          {
+            "id": "LOGIN.11",
+            "number": 11,
+            "summary": "Registrar ingreso."
+          },
+          {
+            "id": "LOGIN.12",
+            "number": 12,
+            "summary": "Iniciar sesión."
+          },
+          {
+            "id": "LOGIN.13",
+            "number": 13,
+            "summary": "Mostrar menú con opciones habilitadas."
+          }
+        ]
+      },
+      "alternativeFlows": [
+        {
+          "id": "FA1",
+          "name": "Campos incompletos",
+          "originStepId": "LOGIN.6",
+          "returnStepId": "LOGIN.3",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                24
+              ]
+            }
+          ],
+          "summary": "Informar campos obligatorios y mantener pantalla abierta."
+        },
+        {
+          "id": "FA2",
+          "name": "Usuario inexistente",
+          "originStepId": "LOGIN.7",
+          "returnStepId": "LOGIN.3",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                25
+              ]
+            }
+          ],
+          "summary": "Informar credenciales incorrectas y registrar intento fallido."
+        },
+        {
+          "id": "FA3",
+          "name": "Cuenta inactiva",
+          "originStepId": "LOGIN.8",
+          "outcome": "terminate",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                26
+              ]
+            }
+          ],
+          "summary": "Informar cuenta no habilitada; no iniciar sesión."
+        },
+        {
+          "id": "FA4",
+          "name": "Contraseña incorrecta",
+          "originStepId": "LOGIN.9",
+          "returnStepId": "LOGIN.3",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                27
+              ]
+            }
+          ],
+          "summary": "Informar credenciales incorrectas y registrar intento fallido."
+        },
+        {
+          "id": "FA5",
+          "name": "Cuenta bloqueada",
+          "originStepId": null,
+          "originPhase": "Durante validación del usuario.",
+          "outcome": "terminate",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                28
+              ]
+            }
+          ],
+          "summary": "Informar bloqueo e impedir acceso."
+        }
+      ],
+      "postconditions": [
+        {
+          "outcome": "success",
+          "summary": "Usuario autenticado, nueva sesión, ingreso registrado y funciones según nivel."
+        },
+        {
+          "outcome": "failure",
+          "summary": "Sin acceso a funciones protegidas; informar motivo o registrar intento."
+        }
+      ],
+      "tables": [
+        {
+          "name": "Usuarios",
+          "purpose": "Personas autorizadas."
+        },
+        {
+          "name": "Roles",
+          "purpose": "Niveles de acceso."
+        }
+      ],
+      "interfaces": [
+        {
+          "id": "login-screen",
+          "name": "Inicio de Sesión",
+          "evidence": [
+            {
+              "sourceId": "UC",
+              "pages": [
+                31
+              ]
+            }
+          ],
+          "fields": [
+            "Usuario",
+            "Contraseña"
+          ],
+          "controls": [
+            "Aceptar",
+            "Cancelar"
+          ],
+          "note": "El texto del paso 5 dice Ingresar; se conserva la diferencia."
+        }
+      ]
+    },
+    "useCaseRelationships": {
+      "id": "use-case-relationships",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            17
+          ]
+        }
+      ],
+      "useCases": [
+        {
+          "id": "order",
+          "name": "Hacer Pedido"
+        },
+        {
+          "id": "urgent-order",
+          "name": "Hacer Pedido Urgente"
+        },
+        {
+          "id": "track-order",
+          "name": "Seguir Pedido"
+        },
+        {
+          "id": "validate",
+          "name": "Validar Usuario"
+        },
+        {
+          "id": "password",
+          "name": "Comprobar clave"
+        },
+        {
+          "id": "retina",
+          "name": "Examinar retina"
+        }
+      ],
+      "relationships": [
+        {
+          "type": "Include",
+          "sourceId": "order",
+          "targetId": "validate"
+        },
+        {
+          "type": "Include",
+          "sourceId": "track-order",
+          "targetId": "validate"
+        },
+        {
+          "type": "Extend",
+          "sourceId": "urgent-order",
+          "targetId": "order",
+          "visibleAnnotation": "establecer prioridad",
+          "annotationInterpretation": "texto de extensión; su conversión a punto de extensión estructurado es propuesta"
+        },
+        {
+          "type": "Generalization",
+          "sourceId": "password",
+          "targetId": "validate"
+        },
+        {
+          "type": "Generalization",
+          "sourceId": "retina",
+          "targetId": "validate"
+        }
+      ]
+    },
+    "supplierSequences": {
+      "id": "supplier-sequences",
+      "participants": [
+        {
+          "id": "actor",
+          "label": "Codificador",
+          "kind": "actor"
+        },
+        {
+          "id": "providers",
+          "label": ": iProveedores",
+          "kind": "object"
+        },
+        {
+          "id": "new",
+          "label": ": iNuevo",
+          "kind": "object"
+        },
+        {
+          "id": "edit",
+          "label": ": iModificar",
+          "kind": "object"
+        },
+        {
+          "id": "delete",
+          "label": ": iEliminar",
+          "kind": "object"
+        },
+        {
+          "id": "connection",
+          "label": ": oConexion",
+          "kind": "object"
+        }
+      ],
+      "overview": {
+        "evidence": [
+          {
+            "sourceId": "SUP",
+            "pages": [
+              1
+            ]
+          }
+        ],
+        "extractionLevel": "resumen de secciones; mensajes completos en las vistas por operación",
+        "sections": [
+          "Inicializar y crear proveedor",
+          "Modificar proveedor",
+          "Eliminar proveedor",
+          "Destruir objetos al cerrar"
+        ],
+        "note": "En la vista general MostrarRegistro de Eliminar sucede al abrir, antes del segundo clic; la p. 4 cambia ese orden."
+      },
+      "views": [
+        {
+          "id": "sup-new",
+          "name": "PROVEEDORES - NUEVO",
+          "evidence": [
+            {
+              "sourceId": "SUP",
+              "pages": [
+                2
+              ]
+            }
+          ],
+          "participantIds": [
+            "actor",
+            "providers",
+            "new",
+            "edit",
+            "delete",
+            "connection"
+          ],
+          "transcription": "etiquetas y orden visual de mensajes; espacios normalizados",
+          "messageTypeBasis": "call/reply/delete según línea, punta y X; selfCall según extremos iguales",
+          "messages": [
+            {
+              "id": "sup-new-m01",
+              "order": 1,
+              "number": "1",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Abrir ventana"
+            },
+            {
+              "id": "sup-new-m02",
+              "order": 2,
+              "number": "1.1",
+              "sourceId": "providers",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": true,
+              "label": "LimpiarCampos()"
+            },
+            {
+              "id": "sup-new-m03",
+              "order": 3,
+              "number": "1.2",
+              "sourceId": "providers",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "ConexionBD()"
+            },
+            {
+              "id": "sup-new-m04",
+              "order": 4,
+              "number": "1.3",
+              "sourceId": "connection",
+              "targetId": "providers",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Conexion Realizada"
+            },
+            {
+              "id": "sup-new-m05",
+              "order": 5,
+              "number": "1.4",
+              "sourceId": "providers",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": true,
+              "label": "CargarProveedores()"
+            },
+            {
+              "id": "sup-new-m06",
+              "order": 6,
+              "number": "2",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Nuevo"
+            },
+            {
+              "id": "sup-new-m07",
+              "order": 7,
+              "number": "2.1",
+              "sourceId": "providers",
+              "targetId": "new",
+              "type": "call",
+              "selfCall": false,
+              "label": "Abrir ventana Nuevo"
+            },
+            {
+              "id": "sup-new-m08",
+              "order": 8,
+              "number": "2.1.1",
+              "sourceId": "new",
+              "targetId": "new",
+              "type": "call",
+              "selfCall": true,
+              "label": "LimpiarCampos()"
+            },
+            {
+              "id": "sup-new-m09",
+              "order": 9,
+              "number": "2.1.2",
+              "sourceId": "new",
+              "targetId": "new",
+              "type": "call",
+              "selfCall": true,
+              "label": "Ingresar datos"
+            },
+            {
+              "id": "sup-new-m10",
+              "order": 10,
+              "number": "2.1.3",
+              "sourceId": "new",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "BuscarRegistro()"
+            },
+            {
+              "id": "sup-new-m11",
+              "order": 11,
+              "number": "2.1.4",
+              "sourceId": "connection",
+              "targetId": "new",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Registro disponible"
+            },
+            {
+              "id": "sup-new-m12",
+              "order": 12,
+              "number": "3",
+              "sourceId": "actor",
+              "targetId": "new",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Guardar"
+            },
+            {
+              "id": "sup-new-m13",
+              "order": 13,
+              "number": "3.1",
+              "sourceId": "new",
+              "targetId": "new",
+              "type": "call",
+              "selfCall": true,
+              "label": "ValidarCampos()"
+            },
+            {
+              "id": "sup-new-m14",
+              "order": 14,
+              "number": "3.2",
+              "sourceId": "new",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "GuardarRegistro()"
+            },
+            {
+              "id": "sup-new-m15",
+              "order": 15,
+              "number": "3.3",
+              "sourceId": "connection",
+              "targetId": "new",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Registro guardado"
+            }
+          ],
+          "activationObservations": {
+            "precision": "aproximada: intervalos de barras visibles, no tiempos absolutos ni contrato de ejecución",
+            "spans": [
+              {
+                "participantId": "providers",
+                "nearStartMessageNumber": "1",
+                "nearEndMessageNumber": "2.1"
+              },
+              {
+                "participantId": "new",
+                "nearStartMessageNumber": "2.1",
+                "nearEndMessageNumber": "3.3"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "1.2",
+                "nearEndMessageNumber": "1.3"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "2.1.3",
+                "nearEndMessageNumber": "2.1.4"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "3.2",
+                "nearEndMessageNumber": "3.3"
+              }
+            ],
+            "selfCallBarsVisible": true
+          }
+        },
+        {
+          "id": "sup-edit",
+          "name": "PROVEEDORES - MODIFICAR",
+          "evidence": [
+            {
+              "sourceId": "SUP",
+              "pages": [
+                3
+              ]
+            }
+          ],
+          "participantIds": [
+            "actor",
+            "providers",
+            "new",
+            "edit",
+            "delete",
+            "connection"
+          ],
+          "transcription": "etiquetas y orden visual de mensajes; espacios normalizados",
+          "messageTypeBasis": "call/reply/delete según línea, punta y X; selfCall según extremos iguales",
+          "messages": [
+            {
+              "id": "sup-edit-m01",
+              "order": 1,
+              "number": "1",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Seleccionar registro a modificar"
+            },
+            {
+              "id": "sup-edit-m02",
+              "order": 2,
+              "number": "2",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Modificar"
+            },
+            {
+              "id": "sup-edit-m03",
+              "order": 3,
+              "number": "2.1",
+              "sourceId": "providers",
+              "targetId": "edit",
+              "type": "call",
+              "selfCall": false,
+              "label": "Abrir ventana Modificar"
+            },
+            {
+              "id": "sup-edit-m04",
+              "order": 4,
+              "number": "2.1.1",
+              "sourceId": "edit",
+              "targetId": "edit",
+              "type": "call",
+              "selfCall": true,
+              "label": "MostrarRegistro()"
+            },
+            {
+              "id": "sup-edit-m05",
+              "order": 5,
+              "number": "2.1.2",
+              "sourceId": "edit",
+              "targetId": "edit",
+              "type": "call",
+              "selfCall": true,
+              "label": "Modificar los campos"
+            },
+            {
+              "id": "sup-edit-m06",
+              "order": 6,
+              "number": "2.1.3",
+              "sourceId": "edit",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "BuscarRegistro()"
+            },
+            {
+              "id": "sup-edit-m07",
+              "order": 7,
+              "number": "2.1.4",
+              "sourceId": "connection",
+              "targetId": "edit",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Registro disponible"
+            },
+            {
+              "id": "sup-edit-m08",
+              "order": 8,
+              "number": "3",
+              "sourceId": "actor",
+              "targetId": "edit",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Actualizar"
+            },
+            {
+              "id": "sup-edit-m09",
+              "order": 9,
+              "number": "3.1",
+              "sourceId": "edit",
+              "targetId": "edit",
+              "type": "call",
+              "selfCall": true,
+              "label": "ValidarCampos()"
+            },
+            {
+              "id": "sup-edit-m10",
+              "order": 10,
+              "number": "3.2",
+              "sourceId": "edit",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "ActualizarRegistro()"
+            },
+            {
+              "id": "sup-edit-m11",
+              "order": 11,
+              "number": "3.3",
+              "sourceId": "connection",
+              "targetId": "edit",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Registro actualizado"
+            }
+          ],
+          "activationObservations": {
+            "precision": "aproximada: intervalos de barras visibles, no tiempos absolutos ni contrato de ejecución",
+            "spans": [
+              {
+                "participantId": "providers",
+                "nearStartMessageNumber": "1",
+                "nearEndMessageNumber": "3.3"
+              },
+              {
+                "participantId": "edit",
+                "nearStartMessageNumber": "2.1",
+                "nearEndMessageNumber": "3.3"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "2.1.3",
+                "nearEndMessageNumber": "2.1.4"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "3.2",
+                "nearEndMessageNumber": "3.3"
+              }
+            ],
+            "selfCallBarsVisible": true
+          }
+        },
+        {
+          "id": "sup-delete",
+          "name": "PROVEEDORES - ELIMINAR",
+          "evidence": [
+            {
+              "sourceId": "SUP",
+              "pages": [
+                4
+              ]
+            }
+          ],
+          "participantIds": [
+            "actor",
+            "providers",
+            "new",
+            "edit",
+            "delete",
+            "connection"
+          ],
+          "transcription": "etiquetas y orden visual de mensajes; espacios normalizados",
+          "messageTypeBasis": "call/reply/delete según línea, punta y X; selfCall según extremos iguales",
+          "messages": [
+            {
+              "id": "sup-delete-m01",
+              "order": 1,
+              "number": "1",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Seleccionar registro a eliminar"
+            },
+            {
+              "id": "sup-delete-m02",
+              "order": 2,
+              "number": "2",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Eliminar"
+            },
+            {
+              "id": "sup-delete-m03",
+              "order": 3,
+              "number": "2.1",
+              "sourceId": "providers",
+              "targetId": "delete",
+              "type": "call",
+              "selfCall": false,
+              "label": "Abrir ventana Eliminar"
+            },
+            {
+              "id": "sup-delete-m04",
+              "order": 4,
+              "number": "3",
+              "sourceId": "actor",
+              "targetId": "delete",
+              "type": "call",
+              "selfCall": false,
+              "label": "Clic en el botón Eliminar"
+            },
+            {
+              "id": "sup-delete-m05",
+              "order": 5,
+              "number": "3.1",
+              "sourceId": "delete",
+              "targetId": "delete",
+              "type": "call",
+              "selfCall": true,
+              "label": "MostrarRegistro()"
+            },
+            {
+              "id": "sup-delete-m06",
+              "order": 6,
+              "number": "3.2",
+              "sourceId": "delete",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "Verificar integridad referencial"
+            },
+            {
+              "id": "sup-delete-m07",
+              "order": 7,
+              "number": "3.2.1",
+              "sourceId": "connection",
+              "targetId": "delete",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Se puede eliminar"
+            },
+            {
+              "id": "sup-delete-m08",
+              "order": 8,
+              "number": "4",
+              "sourceId": "delete",
+              "targetId": "delete",
+              "type": "call",
+              "selfCall": true,
+              "label": "Confirmar la operación"
+            },
+            {
+              "id": "sup-delete-m09",
+              "order": 9,
+              "number": "5",
+              "sourceId": "delete",
+              "targetId": "connection",
+              "type": "call",
+              "selfCall": false,
+              "label": "EliminarRegistro()"
+            },
+            {
+              "id": "sup-delete-m10",
+              "order": 10,
+              "number": "5.1",
+              "sourceId": "connection",
+              "targetId": "delete",
+              "type": "reply",
+              "selfCall": false,
+              "label": "Registro eliminado"
+            },
+            {
+              "id": "sup-delete-m11",
+              "order": 11,
+              "number": "6",
+              "sourceId": "actor",
+              "targetId": "providers",
+              "type": "delete",
+              "selfCall": false,
+              "label": "Destroy"
+            },
+            {
+              "id": "sup-delete-m12",
+              "order": 12,
+              "number": "7",
+              "sourceId": "actor",
+              "targetId": "new",
+              "type": "delete",
+              "selfCall": false,
+              "label": "Destroy"
+            },
+            {
+              "id": "sup-delete-m13",
+              "order": 13,
+              "number": "8",
+              "sourceId": "actor",
+              "targetId": "edit",
+              "type": "delete",
+              "selfCall": false,
+              "label": "Destroy"
+            },
+            {
+              "id": "sup-delete-m14",
+              "order": 14,
+              "number": "9",
+              "sourceId": "actor",
+              "targetId": "delete",
+              "type": "delete",
+              "selfCall": false,
+              "label": "Destroy"
+            },
+            {
+              "id": "sup-delete-m15",
+              "order": 15,
+              "number": "10",
+              "sourceId": "actor",
+              "targetId": "connection",
+              "type": "delete",
+              "selfCall": false,
+              "label": "Destroy"
+            }
+          ],
+          "activationObservations": {
+            "precision": "aproximada: intervalos de barras visibles, no tiempos absolutos ni contrato de ejecución",
+            "spans": [
+              {
+                "participantId": "providers",
+                "nearStartMessageNumber": "1",
+                "nearEndMessageNumber": "5.1"
+              },
+              {
+                "participantId": "delete",
+                "nearStartMessageNumber": "2.1",
+                "nearEndMessageNumber": "9"
+              },
+              {
+                "participantId": "connection",
+                "nearStartMessageNumber": "3.2",
+                "nearEndMessageNumber": "10"
+              }
+            ],
+            "selfCallBarsVisible": true
+          }
+        }
+      ],
+      "notationRequirementsBeyondExamples": [
+        {
+          "kind": "asynchronous",
+          "evidence": [
+            {
+              "sourceId": "SEQ",
+              "pages": [
+                5
+              ]
+            }
+          ],
+          "note": "Definido en teoría, no observado como caso explícito en SUP."
+        },
+        {
+          "kind": "nested-recursion",
+          "evidence": [
+            {
+              "sourceId": "SEQ",
+              "pages": [
+                7
+              ]
+            }
+          ],
+          "note": "Calculadora con auto-invocación y activación anidada."
+        },
+        {
+          "kind": "create",
+          "evidence": [
+            {
+              "sourceId": "SEQ",
+              "pages": [
+                8
+              ]
+            }
+          ],
+          "note": "Crear(x) aparece en figura de ciclo de vida; no inferirlo de Abrir ventana."
+        }
+      ],
+      "notObserved": [
+        "fragmentos alt",
+        "fragmentos opt",
+        "fragmentos loop",
+        "estereotipos boundary/control/entity"
+      ]
+    },
+    "articleClasses": {
+      "id": "article-maintenance",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "transcription": "miembros y tipos visibles, sin corregir nombres ni inferir miembros faltantes",
+      "classes": [
+        {
+          "id": "articles",
+          "name": "GUI Articulos",
+          "attributes": [
+            {
+              "name": "tablaMarcas",
+              "type": "Table",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtBuscar",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnNuevo",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnModificar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnEliminar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnExportarExcel",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnExportarPDF",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnImprimir",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            }
+          ],
+          "operations": [
+            {
+              "name": "cargarArticulos",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtBuscarKeyReleased",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "limpiarCampos",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnNuevoClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnModificarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnEliminarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnExportarExcelClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnExportarPDFClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnImprimirClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            }
+          ]
+        },
+        {
+          "id": "new-article",
+          "name": "GUI Nuevo Articulo",
+          "attributes": [
+            {
+              "name": "txtCodigoBarra",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtDescripcion",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbMarca",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbClasificacion",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreCompra",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreVenta",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbTipoIva",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtStockActual",
+              "type": "float",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnGuardar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnCancelar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            }
+          ],
+          "operations": [
+            {
+              "name": "limpiarDatos",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnGuardarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnCancelarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtCodigoBarraKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtCodigoOriginalKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtDescripcionKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtPreCompraKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtPreVentaKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtStockActualKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            }
+          ]
+        },
+        {
+          "id": "edit-article",
+          "name": "GUI Modificar Articulo",
+          "attributes": [
+            {
+              "name": "txtCodigoBarra",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtDescripcion",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbMarca",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbClasificacion",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreCompra",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreVenta",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbTipoIva",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtStockActual",
+              "type": "float",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnActualizar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnCancelar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            }
+          ],
+          "operations": [
+            {
+              "name": "btnActualizarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnCancelarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtCodigoBarraKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtCodigoOriginalKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtDescripcionKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtPreCompraKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtPreVentaKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "txtStockActualKeyPressed",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            }
+          ]
+        },
+        {
+          "id": "delete-article",
+          "name": "GUI Eliminar Articulo",
+          "attributes": [
+            {
+              "name": "txtCodigoBarra",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtDescripcion",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbMarca",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbClasificacion",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreCompra",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtPreVenta",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "cmbTipoIva",
+              "type": "ComboBox",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "txtStockActual",
+              "type": "float",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnEliminar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "btnCancelar",
+              "type": "Button",
+              "visibility": "private",
+              "symbol": "-"
+            }
+          ],
+          "operations": [
+            {
+              "name": "btnEliminarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            },
+            {
+              "name": "btnCancelarClick",
+              "visibility": "private",
+              "symbol": "-",
+              "parameters": [],
+              "returnType": "void"
+            }
+          ]
+        },
+        {
+          "id": "connection",
+          "name": "conexion",
+          "attributes": [
+            {
+              "name": "url",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "usuario",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "contraseña",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "baseDatos",
+              "type": "String",
+              "visibility": "private",
+              "symbol": "-"
+            },
+            {
+              "name": "puerto",
+              "type": "integer",
+              "visibility": "private",
+              "symbol": "-"
+            }
+          ],
+          "operations": [
+            {
+              "name": "conectar",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "boolean",
+              "parameters": []
+            },
+            {
+              "name": "cerrarConexion",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "void",
+              "parameters": []
+            },
+            {
+              "name": "insertarRegistro",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "boolean",
+              "parameters": [
+                {
+                  "name": "tabla",
+                  "type": "String"
+                },
+                {
+                  "name": "campos",
+                  "type": "String"
+                },
+                {
+                  "name": "valores",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "name": "modificarRegistro",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "boolean",
+              "parameters": [
+                {
+                  "name": "tabla",
+                  "type": "String"
+                },
+                {
+                  "name": "campos",
+                  "type": "String"
+                },
+                {
+                  "name": "condicion",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "name": "eliminarRegistro",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "boolean",
+              "parameters": [
+                {
+                  "name": "tabla",
+                  "type": "String"
+                },
+                {
+                  "name": "condicion",
+                  "type": "String"
+                }
+              ]
+            },
+            {
+              "name": "cargarGrilla",
+              "visibility": "public",
+              "symbol": "+",
+              "returnType": "boolean",
+              "parameters": [
+                {
+                  "name": "grilla",
+                  "type": "nombre"
+                },
+                {
+                  "name": "tabla",
+                  "type": "String"
+                },
+                {
+                  "name": "campos",
+                  "type": "String"
+                },
+                {
+                  "name": "condicion",
+                  "type": "String"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "type": "Association",
+          "sourceId": "articles",
+          "targetId": "new-article",
+          "name": "registra mediante",
+          "sourceMultiplicity": "1",
+          "targetMultiplicity": "0..*",
+          "navigability": "unspecified"
+        },
+        {
+          "type": "Association",
+          "sourceId": "articles",
+          "targetId": "edit-article",
+          "name": "modifica mediante",
+          "sourceMultiplicity": "1",
+          "targetMultiplicity": "0..*",
+          "navigability": "unspecified"
+        },
+        {
+          "type": "Association",
+          "sourceId": "articles",
+          "targetId": "delete-article",
+          "name": "elimina mediante",
+          "sourceMultiplicity": "1",
+          "targetMultiplicity": "0..*",
+          "navigability": "unspecified"
+        },
+        {
+          "type": "Dependency",
+          "sourceId": "articles",
+          "targetId": "connection",
+          "name": "usa"
+        },
+        {
+          "type": "Dependency",
+          "sourceId": "new-article",
+          "targetId": "connection",
+          "name": "usa para registrar"
+        },
+        {
+          "type": "Dependency",
+          "sourceId": "edit-article",
+          "targetId": "connection",
+          "name": "usa para actualizar"
+        },
+        {
+          "type": "Dependency",
+          "sourceId": "delete-article",
+          "targetId": "connection",
+          "name": "usa para eliminar"
+        }
+      ],
+      "counts": {
+        "classes": 5,
+        "attributes": 43,
+        "operations": 34,
+        "associations": 3,
+        "dependencies": 4
+      },
+      "notObserved": [
+        "herencia de clases",
+        "agregación",
+        "composición"
+      ]
+    },
+    "activities": [
+      {
+        "id": "airline",
+        "name": "Reserva y compra de pasaje",
+        "evidence": [
+          {
+            "sourceId": "ACT",
+            "pages": [
+              10
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "id": "passenger",
+            "name": "PASAJERO"
+          },
+          {
+            "id": "seller",
+            "name": "VENDEDOR"
+          },
+          {
+            "id": "airline",
+            "name": "AEROLÍNEA"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "initial",
+            "partitionId": "passenger",
+            "label": ""
+          },
+          {
+            "id": "request",
+            "kind": "action",
+            "partitionId": "passenger",
+            "label": "Solicitar Pasaje"
+          },
+          {
+            "id": "check",
+            "kind": "action",
+            "partitionId": "seller",
+            "label": "Verificar existencia del vuelo"
+          },
+          {
+            "id": "details",
+            "kind": "action",
+            "partitionId": "airline",
+            "label": "Dar Detalles del vuelo"
+          },
+          {
+            "id": "options",
+            "kind": "action",
+            "partitionId": "seller",
+            "label": "Informar alternativas y precios"
+          },
+          {
+            "id": "select",
+            "kind": "action",
+            "partitionId": "passenger",
+            "label": "Seleccionar vuelo"
+          },
+          {
+            "id": "fork",
+            "kind": "fork",
+            "partitionId": "seller",
+            "label": ""
+          },
+          {
+            "id": "request-payment",
+            "kind": "action",
+            "partitionId": "seller",
+            "label": "Solicitar Pago"
+          },
+          {
+            "id": "pay",
+            "kind": "action",
+            "partitionId": "passenger",
+            "label": "Pagar pasaje"
+          },
+          {
+            "id": "reserve",
+            "kind": "action",
+            "partitionId": "seller",
+            "label": "Reservar plazas"
+          },
+          {
+            "id": "confirm",
+            "kind": "action",
+            "partitionId": "airline",
+            "label": "Confirmar plaza reservada"
+          },
+          {
+            "id": "join",
+            "kind": "join",
+            "partitionId": "seller",
+            "label": ""
+          },
+          {
+            "id": "ticket",
+            "kind": "action",
+            "partitionId": "seller",
+            "label": "Emitir Tiquete"
+          },
+          {
+            "id": "end",
+            "kind": "activityFinal",
+            "partitionId": "seller",
+            "label": ""
+          }
+        ],
+        "flows": [
+          {
+            "id": "airline-f01",
+            "sourceId": "start",
+            "targetId": "request"
+          },
+          {
+            "id": "airline-f02",
+            "sourceId": "request",
+            "targetId": "check"
+          },
+          {
+            "id": "airline-f03",
+            "sourceId": "check",
+            "targetId": "details"
+          },
+          {
+            "id": "airline-f04",
+            "sourceId": "details",
+            "targetId": "options"
+          },
+          {
+            "id": "airline-f05",
+            "sourceId": "options",
+            "targetId": "select"
+          },
+          {
+            "id": "airline-f06",
+            "sourceId": "select",
+            "targetId": "fork"
+          },
+          {
+            "id": "airline-f07",
+            "sourceId": "fork",
+            "targetId": "request-payment"
+          },
+          {
+            "id": "airline-f08",
+            "sourceId": "request-payment",
+            "targetId": "pay"
+          },
+          {
+            "id": "airline-f09",
+            "sourceId": "fork",
+            "targetId": "reserve"
+          },
+          {
+            "id": "airline-f10",
+            "sourceId": "reserve",
+            "targetId": "confirm"
+          },
+          {
+            "id": "airline-f11",
+            "sourceId": "pay",
+            "targetId": "join"
+          },
+          {
+            "id": "airline-f12",
+            "sourceId": "confirm",
+            "targetId": "join"
+          },
+          {
+            "id": "airline-f13",
+            "sourceId": "join",
+            "targetId": "ticket"
+          },
+          {
+            "id": "airline-f14",
+            "sourceId": "ticket",
+            "targetId": "end"
+          }
+        ]
+      },
+      {
+        "id": "pos-sale",
+        "name": "Registrar una venta en un sistema POS",
+        "evidence": [
+          {
+            "sourceId": "ACT",
+            "pages": [
+              12
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "id": "cashier",
+            "name": "Cajero"
+          },
+          {
+            "id": "pos",
+            "name": "Sistema POS"
+          },
+          {
+            "id": "customer",
+            "name": "Cliente"
+          }
+        ],
+        "nodes": [
+          {
+            "id": "start",
+            "kind": "initial",
+            "partitionId": "cashier",
+            "label": ""
+          },
+          {
+            "id": "scan",
+            "kind": "action",
+            "partitionId": "cashier",
+            "label": "Escanear producto(s)"
+          },
+          {
+            "id": "quantity",
+            "kind": "action",
+            "partitionId": "cashier",
+            "label": "Ingresar cantidad"
+          },
+          {
+            "id": "subtotal",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Calcular subtotal"
+          },
+          {
+            "id": "stock",
+            "kind": "decision",
+            "partitionId": "pos",
+            "label": "¿Hay stock?"
+          },
+          {
+            "id": "stock-error",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Mostrar mensaje \"Stock insuficiente\""
+          },
+          {
+            "id": "cancel",
+            "kind": "action",
+            "partitionId": "cashier",
+            "label": "Finalizar / cancelar venta"
+          },
+          {
+            "id": "end-cancel",
+            "kind": "activityFinal",
+            "partitionId": "cashier",
+            "label": ""
+          },
+          {
+            "id": "total",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Mostrar total"
+          },
+          {
+            "id": "request-payment",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Solicitar pago"
+          },
+          {
+            "id": "pay",
+            "kind": "action",
+            "partitionId": "customer",
+            "label": "Cliente paga (con tarjeta, efectivo, etc.)"
+          },
+          {
+            "id": "record-payment",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Registrar pago"
+          },
+          {
+            "id": "approved",
+            "kind": "decision",
+            "partitionId": "pos",
+            "label": "¿Pago aprobado?"
+          },
+          {
+            "id": "reject",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Informar rechazo y elegir otro medio de pago"
+          },
+          {
+            "id": "record-sale",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Registrar venta"
+          },
+          {
+            "id": "inventory",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Actualizar inventario"
+          },
+          {
+            "id": "receipt",
+            "kind": "action",
+            "partitionId": "pos",
+            "label": "Emitir comprobante"
+          },
+          {
+            "id": "deliver",
+            "kind": "action",
+            "partitionId": "customer",
+            "label": "Entregar comprobante al cliente"
+          },
+          {
+            "id": "end-success",
+            "kind": "activityFinal",
+            "partitionId": "customer",
+            "label": ""
+          }
+        ],
+        "flows": [
+          {
+            "id": "pos-sale-f01",
+            "sourceId": "start",
+            "targetId": "scan"
+          },
+          {
+            "id": "pos-sale-f02",
+            "sourceId": "scan",
+            "targetId": "quantity"
+          },
+          {
+            "id": "pos-sale-f03",
+            "sourceId": "quantity",
+            "targetId": "subtotal"
+          },
+          {
+            "id": "pos-sale-f04",
+            "sourceId": "subtotal",
+            "targetId": "stock"
+          },
+          {
+            "id": "pos-sale-f05",
+            "sourceId": "stock",
+            "targetId": "stock-error",
+            "guard": "[no]"
+          },
+          {
+            "id": "pos-sale-f06",
+            "sourceId": "stock-error",
+            "targetId": "cancel"
+          },
+          {
+            "id": "pos-sale-f07",
+            "sourceId": "cancel",
+            "targetId": "end-cancel"
+          },
+          {
+            "id": "pos-sale-f08",
+            "sourceId": "stock",
+            "targetId": "total",
+            "guard": "[sí]"
+          },
+          {
+            "id": "pos-sale-f09",
+            "sourceId": "total",
+            "targetId": "request-payment"
+          },
+          {
+            "id": "pos-sale-f10",
+            "sourceId": "request-payment",
+            "targetId": "pay"
+          },
+          {
+            "id": "pos-sale-f11",
+            "sourceId": "pay",
+            "targetId": "record-payment"
+          },
+          {
+            "id": "pos-sale-f12",
+            "sourceId": "record-payment",
+            "targetId": "approved"
+          },
+          {
+            "id": "pos-sale-f13",
+            "sourceId": "approved",
+            "targetId": "reject",
+            "guard": "[no]",
+            "basis": "interpretation",
+            "warningId": "W09"
+          },
+          {
+            "id": "pos-sale-f14",
+            "sourceId": "reject",
+            "targetId": "request-payment",
+            "basis": "interpretation",
+            "warningId": "W09"
+          },
+          {
+            "id": "pos-sale-f15",
+            "sourceId": "approved",
+            "targetId": "record-sale",
+            "guard": "[sí]"
+          },
+          {
+            "id": "pos-sale-f16",
+            "sourceId": "record-sale",
+            "targetId": "inventory"
+          },
+          {
+            "id": "pos-sale-f17",
+            "sourceId": "inventory",
+            "targetId": "receipt"
+          },
+          {
+            "id": "pos-sale-f18",
+            "sourceId": "receipt",
+            "targetId": "deliver"
+          },
+          {
+            "id": "pos-sale-f19",
+            "sourceId": "deliver",
+            "targetId": "end-success"
+          }
+        ],
+        "topologyNote": "El ramal [no] de pago comparte trazo con el retorno y la caja de rechazo sin puntas claras. Se normaliza la intención como decisión -> rechazo -> solicitar pago; ver W09."
+      },
+      {
+        "id": "client-maintenance",
+        "name": "Mantenimiento de Clientes",
+        "evidence": [
+          {
+            "sourceId": "ACT",
+            "pages": [
+              11
+            ]
+          }
+        ],
+        "extractionLevel": "resumen de ramas y reglas; no transcripción completa de conexiones",
+        "partitions": [
+          {
+            "id": "clerk",
+            "name": "Auxiliar Administrativo (Usuario)"
+          }
+        ],
+        "entry": [
+          "Iniciar sesión",
+          "Acceder a Mantenimiento de Clientes",
+          "Visualizar lista de clientes"
+        ],
+        "decision": "¿Qué operación desea realizar?",
+        "branches": [
+          {
+            "id": "new",
+            "name": "Nuevo cliente",
+            "actions": [
+              "Ingresar nombre y documento",
+              "Ingresar dirección y teléfono (opcional)",
+              "Guardar",
+              "Confirmar registro"
+            ],
+            "decisions": [
+              "¿Datos completos y no duplicados?"
+            ],
+            "failure": "Corregir datos o cancelar"
+          },
+          {
+            "id": "edit",
+            "name": "Modificar cliente",
+            "actions": [
+              "Buscar y seleccionar cliente",
+              "Editar datos",
+              "Actualizar",
+              "Confirmar modificación"
+            ],
+            "decisions": [
+              "¿Datos válidos?"
+            ],
+            "failure": "Corregir datos o cancelar"
+          },
+          {
+            "id": "delete",
+            "name": "Eliminar cliente",
+            "actions": [
+              "Buscar y seleccionar cliente",
+              "Verificar datos del cliente",
+              "Eliminar cliente",
+              "Confirmar eliminación"
+            ],
+            "decisions": [
+              "¿Confirma eliminación?",
+              "¿Cliente relacionado con ventas u otros registros?"
+            ],
+            "failure": "Cancelar eliminación"
+          },
+          {
+            "id": "query",
+            "name": "Consultar clientes",
+            "actions": [
+              "Buscar cliente",
+              "Visualizar lista de resultados",
+              "Paginar",
+              "Exportar a Excel / PDF",
+              "Imprimir"
+            ],
+            "decisions": [
+              "¿Hay resultados?"
+            ],
+            "failure": "Modificar criterio de búsqueda"
+          }
+        ],
+        "exit": [
+          "Volver a la lista",
+          "Final de actividad"
+        ],
+        "sourceConvergence": {
+          "observedSymbol": "barra gruesa",
+          "suggestedSemanticKind": "merge",
+          "warningId": "W01"
+        },
+        "repeatedLabels": [
+          "Buscar y seleccionar cliente",
+          "Corregir datos o cancelar",
+          "Cancelar eliminación"
+        ]
+      }
+    ]
+  },
+  "warnings": [
+    {
+      "id": "W01",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "observation": "Una barra gruesa reúne ramas CRUD excluyentes.",
+      "recommendation": "Advertir posible join incorrecto; usar merge para alternativas al generar semántica, sin alterar la evidencia."
+    },
+    {
+      "id": "W02",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "observation": "GUI Articulos contiene tablaMarcas.",
+      "recommendation": "Conservar literal y confirmar antes de renombrar."
+    },
+    {
+      "id": "W03",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "observation": "Nuevo y Modificar tienen txtCodigoOriginalKeyPressed sin atributo txtCodigoOriginal.",
+      "recommendation": "No inventar atributo; registrar inconsistencia."
+    },
+    {
+      "id": "W04",
+      "evidence": [
+        {
+          "sourceId": "CLS",
+          "region": "imagen completa"
+        }
+      ],
+      "observation": "cargarGrilla declara grilla : nombre.",
+      "recommendation": "Conservar tipo visible y registrar ambigüedad."
+    },
+    {
+      "id": "W05",
+      "evidence": [
+        {
+          "sourceId": "SEQ",
+          "pages": [
+            9
+          ]
+        }
+      ],
+      "observation": "Dos enlaces relativos apuntan a un PDF no suministrado.",
+      "relativeTargets": [
+        "../../Ejemplos/Secuencia Ej1.pdf",
+        "Secuencia Ej1.pdf"
+      ],
+      "recommendation": "No tratar contenido enlazado como revisado."
+    },
+    {
+      "id": "W06",
+      "evidence": [
+        {
+          "sourceId": "SUP",
+          "pages": [
+            1,
+            4
+          ]
+        }
+      ],
+      "observation": "MostrarRegistro de Eliminar cambia de orden entre vista general y detalle.",
+      "recommendation": "Conservar ambas vistas y su numeración independiente."
+    },
+    {
+      "id": "W07",
+      "evidence": [
+        {
+          "sourceId": "UC",
+          "pages": [
+            23,
+            31
+          ]
+        }
+      ],
+      "observation": "El flujo de login dice Ingresar y la captura dice Aceptar.",
+      "recommendation": "Conservar evidencias separadas; no forzar igualdad textual."
+    },
+    {
+      "id": "W08",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "observation": "La pregunta de ingreso y el rótulo de resultado están repetidos en ambas ramas.",
+      "recommendation": "Usar como evidencia de símbolos, no como regla de negocio corregida automáticamente."
+    },
+    {
+      "id": "W09",
+      "evidence": [
+        {
+          "sourceId": "ACT",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "observation": "El ramal de rechazo de pago, la caja de rechazo y el retorno comparten trazos sin puntas claras.",
+      "recommendation": "El grafo POS normaliza decisión -> informar rechazo -> solicitar pago; marcar ambas conexiones como interpretación."
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC01",
+      "requirementIds": [
+        "UC01",
+        "UC02"
+      ],
+      "fixtureId": "bank-maintenance",
+      "expected": "1 actor, 4 casos, 1 Association y 3 Extend hacia el caso base.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC02",
+      "requirementIds": [
+        "UC06",
+        "UC07",
+        "UC08"
+      ],
+      "fixtureId": "bank-maintenance",
+      "expected": "8 secciones, 4 flujos de 13/11/12/15 pasos, 5 alternativas, 5 interfaces.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC03",
+      "requirementIds": [
+        "UC06",
+        "UC07",
+        "UC08"
+      ],
+      "fixtureId": "login",
+      "expected": "13 pasos, 5 alternativas, origen de FA5 por fase sin número inventado.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC04",
+      "requirementIds": [
+        "UC03"
+      ],
+      "fixtureId": "use-case-relationships",
+      "expected": "Generalización de Comprobar clave y Examinar retina hacia Validar Usuario, según UC p. 17.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC05",
+      "requirementIds": [
+        "ACT01",
+        "ACT03",
+        "ACT04"
+      ],
+      "fixtureId": "airline",
+      "expected": "3 carriles, fork, join y emisión de tiquete posterior a pago y reserva.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC06",
+      "requirementIds": [
+        "ACT01",
+        "ACT02",
+        "ACT04",
+        "ACT05"
+      ],
+      "fixtureId": "pos-sale",
+      "expected": "Guardas de stock/pago, reintento, dos finales y advertencia de normalización W09.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC07",
+      "requirementIds": [
+        "ACT02",
+        "DOC01",
+        "DOC05"
+      ],
+      "fixtureId": "client-maintenance",
+      "expected": "4 opciones, acciones de texto repetido con identidad distinta y advertencia W01.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC08",
+      "requirementIds": [
+        "SEQ01",
+        "SEQ02",
+        "SEQ03",
+        "SEQ05"
+      ],
+      "fixtureId": "supplier-sequences",
+      "expected": "Vistas por operación con 15/11/15 mensajes respectivamente, orden, retornos y auto-llamadas.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC09",
+      "requirementIds": [
+        "SEQ02",
+        "SEQ03",
+        "SEQ04"
+      ],
+      "fixtureId": null,
+      "expected": "Probar notación de tipos de mensajes, creación, recursividad y destrucción según SEQ pp. 5-8.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC10",
+      "requirementIds": [
+        "CLS01",
+        "CLS02",
+        "CLS03"
+      ],
+      "fixtureId": "article-maintenance",
+      "expected": "5 clases, 43 atributos, 34 operaciones, 3 asociaciones 1:0..* y 4 dependencias.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC11",
+      "requirementIds": [
+        "DOC01"
+      ],
+      "fixtureId": null,
+      "expected": "Leer elementos semánticos reales para verificar creación.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC12",
+      "requirementIds": [
+        "DOC02",
+        "DOC03"
+      ],
+      "fixtureId": null,
+      "expected": "Guardar/reabrir .vpp y exportar vistas legibles sin recortes ni superposiciones.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC13",
+      "requirementIds": [
+        "DOC05"
+      ],
+      "fixtureId": null,
+      "expected": "Referencias/tipos inválidos se rechazan antes de crear; incidencias documentales se conservan.",
+      "status": "proposed-not-executed"
+    },
+    {
+      "id": "AC14",
+      "requirementIds": [
+        "UC01",
+        "UC02",
+        "DOC03"
+      ],
+      "fixtureId": null,
+      "expected": "Las siete herramientas actuales mantienen descubrimiento y argumentos compatibles.",
+      "status": "proposed-not-executed"
+    }
+  ],
+  "notEstablishedBySources": [
+    "diagramas ER",
+    "diagramas Gantt",
+    "diagramas de componentes",
+    "diagramas de despliegue",
+    "fragmentos alt/opt/loop",
+    "herencia/agregación/composición de clases",
+    "esquema SQL físico",
+    "estereotipos boundary/control/entity"
+  ],
+  "implementationProposals": {
+    "status": "proposed-not-implemented",
+    "tools": [
+      "setUseCaseSpecification",
+      "getUseCaseSpecification",
+      "createActivityDiagram",
+      "createSequenceDiagram",
+      "createClassDiagram"
+    ],
+    "notes": [
+      "Verificar soporte y nombres concretos de OpenAPI con la instalación local.",
+      "Separar identidad/semántica del modelo de coordenadas y estilos.",
+      "Conservar las siete herramientas y garantías actuales de validación, EDT, no sobrescritura y rollback.",
+      "No crear enlaces semánticos entre dominios distintos solo porque sus ejemplos estén en la misma carpeta."
+    ]
+  }
+}

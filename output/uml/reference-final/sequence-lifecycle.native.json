@@ -1,0 +1,158 @@
+{
+  "diagram": "Referencia - Secuencia - Creación, Recursividad y Destrucción",
+  "id": "zweRAYWGAqDICg4a",
+  "models": [
+    {
+      "id": "wIeRAYWGAqDICg4e",
+      "logicalId": "actor",
+      "name": "Usuario",
+      "modelType": "InteractionActor",
+      "parentId": "PweRAYWGAqDICg4d"
+    },
+    {
+      "id": "yIeRAYWGAqDICg4h",
+      "logicalId": "calc",
+      "name": "",
+      "modelType": "InteractionLifeLine",
+      "parentId": "PweRAYWGAqDICg4d",
+      "baseClassifier": "Calculadora",
+      "stopped": false
+    },
+    {
+      "id": "aIeRAYWGAqDICg4k",
+      "logicalId": "worker",
+      "name": "",
+      "modelType": "InteractionLifeLine",
+      "parentId": "PweRAYWGAqDICg4d",
+      "baseClassifier": "Tarea",
+      "stopped": true
+    },
+    {
+      "id": "pIeRAYWGAqDICg4n",
+      "logicalId": "",
+      "name": "Activation",
+      "modelType": "Activation",
+      "parentId": null
+    },
+    {
+      "id": "FIeRAYWGAqDICg4q",
+      "logicalId": "",
+      "name": "Activation",
+      "modelType": "Activation",
+      "parentId": null
+    },
+    {
+      "id": "FIeRAYWGAqDICg4t",
+      "logicalId": "",
+      "name": "Activation",
+      "modelType": "Activation",
+      "parentId": null
+    },
+    {
+      "id": "dIeRAYWGAqDICg4w",
+      "logicalId": "start",
+      "name": "Calcular interés",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "wIeRAYWGAqDICg4e",
+      "toId": "yIeRAYWGAqDICg4h",
+      "sequenceNumber": "1",
+      "messageType": 0,
+      "asynchronous": false,
+      "fromActivationId": null,
+      "toActivationId": "pIeRAYWGAqDICg4n",
+      "actionType": "ActionTypeCall"
+    },
+    {
+      "id": "TIeRAYWGAqDICg42",
+      "logicalId": "create",
+      "name": "Crear tarea",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "yIeRAYWGAqDICg4h",
+      "toId": "aIeRAYWGAqDICg4k",
+      "sequenceNumber": "1.1",
+      "messageType": 2,
+      "asynchronous": false,
+      "fromActivationId": "pIeRAYWGAqDICg4n",
+      "toActivationId": null,
+      "actionType": null
+    },
+    {
+      "id": "QoeRAYWGAqDICg49",
+      "logicalId": "async",
+      "name": "Iniciar cálculo",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "yIeRAYWGAqDICg4h",
+      "toId": "aIeRAYWGAqDICg4k",
+      "sequenceNumber": "1.2",
+      "messageType": 0,
+      "asynchronous": true,
+      "fromActivationId": "pIeRAYWGAqDICg4n",
+      "toActivationId": "FIeRAYWGAqDICg4t",
+      "actionType": "ActionTypeCall"
+    },
+    {
+      "id": "UoeRAYWGAqDICg5D",
+      "logicalId": "recursive",
+      "name": "calcularInterés()",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "yIeRAYWGAqDICg4h",
+      "toId": "yIeRAYWGAqDICg4h",
+      "sequenceNumber": "1.3",
+      "messageType": 4,
+      "asynchronous": false,
+      "fromActivationId": "pIeRAYWGAqDICg4n",
+      "toActivationId": "FIeRAYWGAqDICg4q",
+      "actionType": "ActionTypeCall"
+    },
+    {
+      "id": "SoeRAYWGAqDICg5J",
+      "logicalId": "reply",
+      "name": "Resultado",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "aIeRAYWGAqDICg4k",
+      "toId": "yIeRAYWGAqDICg4h",
+      "sequenceNumber": "1.4",
+      "messageType": 0,
+      "asynchronous": false,
+      "fromActivationId": "FIeRAYWGAqDICg4t",
+      "toActivationId": "pIeRAYWGAqDICg4n",
+      "actionType": "ActionTypeReturn"
+    },
+    {
+      "id": "moeRAYWGAqDICg5P",
+      "logicalId": "destroy",
+      "name": "Destroy",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "yIeRAYWGAqDICg4h",
+      "toId": "aIeRAYWGAqDICg4k",
+      "sequenceNumber": "1.5",
+      "messageType": 0,
+      "asynchronous": false,
+      "fromActivationId": "pIeRAYWGAqDICg4n",
+      "toActivationId": "FIeRAYWGAqDICg4t",
+      "actionType": "ActionTypeDestroy"
+    },
+    {
+      "id": "RoeRAYWGAqDICg5V",
+      "logicalId": "finish",
+      "name": "Interés calculado",
+      "modelType": "Message",
+      "parentId": "PweRAYWGAqDICg4d",
+      "fromId": "yIeRAYWGAqDICg4h",
+      "toId": "wIeRAYWGAqDICg4e",
+      "sequenceNumber": "2",
+      "messageType": 0,
+      "asynchronous": false,
+      "fromActivationId": "pIeRAYWGAqDICg4n",
+      "toActivationId": null,
+      "actionType": "ActionTypeReturn"
+    }
+  ],
+  "readMode": "native-models"
+}

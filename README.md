@@ -8,8 +8,7 @@ the Visual Paradigm plugin, starting automatically when the plugin loads.
 This fork is based on [orgatex/visual-paradigm-mcp-plugin](https://github.com/orgatex/visual-paradigm-mcp-plugin)
 and retains the upstream attribution to Manoel Brunnen. It adds a Java 11 runtime,
 real modeling operations, Windows installation and Codex configuration.
-See [changes](CHANGELOG.md), [installation and configuration](docs/INSTALLATION.md)
-and [manual publication of the fork on GitHub](docs/PUBLISHING.md).
+See [changes](CHANGELOG.md) and [installation and configuration](docs/INSTALLATION.md).
 
 ## Architecture
 
@@ -38,6 +37,21 @@ The plugin includes an embedded MCP server that:
 - **addUseCase(useCaseName, diagramName)**: Add use cases to diagrams
 - **addRelationship(actorName, useCaseName, relationshipType, diagramName?)**: Create Association, Include or Extend relationships. For Include/Extend, `actorName` is the source use case name.
 - **generateReport(diagramName)**: Generate reports for use case diagrams
+- **createDocumentationDiagram(spec)**: Create an editable documentation canvas and export an original PNG without a watermark. Supports flowcharts, documentation views and Gantt-style drawings.
+- **saveDocumentationProject(path)**: Save the entire open project to a new `.vpp` file and verify that it was written.
+- **createUseCaseModel(spec)**: Create a complete native use case graph with optional structured specifications.
+- **createActivityDiagram(spec)**: Create native activities with guarded flows, decisions, merge, fork/join and partitions.
+- **createSequenceDiagram(spec)**: Create native lifelines, activations and typed messages, including recursion and object lifecycle.
+- **createClassDiagram(spec)**: Create native classes, attributes, operations, parameters and typed relationships with multiplicities.
+- **readUmlDiagram(diagramName)**: Read actual native models and their semantic properties.
+- **getUseCaseSpecification(diagramName, useCaseId)**: Retrieve the eight-section narrative stored on a use case.
+
+See the [native UML guide](docs/NATIVE_UML.md) for version 0.3.0 schemas,
+reference-style examples, native readback checks and PNG presentation boundaries.
+
+See the [documentation canvas guide](docs/DOCUMENTATION_DIAGRAMS.md) for the JSON format,
+export behavior, limitations and runnable examples. Sequence views should contain one
+operation or section per image.
 
 #### Future MCP Features (Planned)
 
@@ -112,7 +126,7 @@ Once Visual Paradigm is running with the plugin:
 
 - **MCP Server Endpoint**: `http://127.0.0.1:8080/mcp` (Streamable HTTP)
 - **Server Name**: `visual-paradigm-use-case-mcp-server`
-- **Available Tools**: 5 use case diagram operations
+- **Available Tools**: 13 tools covering native use cases, activities, sequences, classes, readback and documentation/export
 
 #### Connecting with Codex or Other MCP Clients
 
@@ -125,12 +139,12 @@ startup_timeout_sec = 20
 tool_timeout_sec = 60
 ```
 
-If you use another harness, such as Claude Code or another MCP client, feel free to 
-adapt the configuration, examples, helper scripts and plugin code as needed to make 
-the integration work correctly in your environment. Configure your client to use the 
+If you use another harness, such as Claude Code or another MCP client, feel free to
+adapt the configuration, examples, helper scripts and plugin code as needed to make
+the integration work correctly in your environment. Configure your client to use the
 plugin's Streamable HTTP endpoint, following that client's configuration format.
 
-Tools operate on actual models on the Swing event dispatch thread. Names must 
+Tools operate on actual models on the Swing event dispatch thread. Names must
 uniquely identify their diagram or element. `generateReport` reads the selected
 diagram's models and relationships.
 The server binds only to loopback and validates HTTP Host and Origin headers.
@@ -173,7 +187,7 @@ Legacy Bash commands:
 ### Testing
 
 - **Unit and Integration Tests**: JUnit/Mockito and real HTTP transport tests
-- **Manual Testing**: All five tools exercised against Visual Paradigm CE 18.1 on Windows
+- **Manual Testing**: The five original tools were exercised against Visual Paradigm CE 18.1 on Windows; the documentation extension was used for editable project and PNG generation. See `PROJECT_STATUS.md` for the integrated version's validation scope.
 - **HTTP Protocol Tests**: Verify initialization, discovery, tool errors and UTF-8 messages
 - **Tool Service Tests**: Validate all MCP tool implementations
 - **Plugin Lifecycle Tests**: Test integration with Visual Paradigm

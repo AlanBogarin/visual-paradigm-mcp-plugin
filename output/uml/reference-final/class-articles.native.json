@@ -1,0 +1,602 @@
+{
+  "diagram": "Referencia - Diagrama de Clases - Mantenimiento de Artículos",
+  "id": "WduRAYWGAqDICg1s",
+  "models": [
+    {
+      "id": "VduRAYWGAqDICg1w",
+      "logicalId": "articles",
+      "name": "GUI Articulos",
+      "modelType": "Class",
+      "parentId": "xduRAYWGAqDICg1u",
+      "attributes": [
+        {
+          "name": "tablaMarcas",
+          "type": "Table",
+          "visibility": "private"
+        },
+        {
+          "name": "txtBuscar",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "btnNuevo",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnModificar",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnEliminar",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnExportarExcel",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnExportarPDF",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnImprimir",
+          "type": "Button",
+          "visibility": "private"
+        }
+      ],
+      "operations": [
+        {
+          "name": "cargarArticulos",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtBuscarKeyReleased",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "limpiarCampos",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnNuevoClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnModificarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnEliminarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnExportarExcelClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnExportarPDFClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnImprimirClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "h9uRAYWGAqDICg2G",
+      "logicalId": "new-article",
+      "name": "GUI Nuevo Articulo",
+      "modelType": "Class",
+      "parentId": "xduRAYWGAqDICg1u",
+      "attributes": [
+        {
+          "name": "txtCodigoBarra",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "txtDescripcion",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbMarca",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbClasificacion",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreCompra",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreVenta",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbTipoIva",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtStockActual",
+          "type": "float",
+          "visibility": "private"
+        },
+        {
+          "name": "btnGuardar",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnCancelar",
+          "type": "Button",
+          "visibility": "private"
+        }
+      ],
+      "operations": [
+        {
+          "name": "limpiarDatos",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnGuardarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnCancelarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtCodigoBarraKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtCodigoOriginalKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtDescripcionKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtPreCompraKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtPreVentaKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtStockActualKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "39uRAYWGAqDICg2c",
+      "logicalId": "edit-article",
+      "name": "GUI Modificar Articulo",
+      "modelType": "Class",
+      "parentId": "xduRAYWGAqDICg1u",
+      "attributes": [
+        {
+          "name": "txtCodigoBarra",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "txtDescripcion",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbMarca",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbClasificacion",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreCompra",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreVenta",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbTipoIva",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtStockActual",
+          "type": "float",
+          "visibility": "private"
+        },
+        {
+          "name": "btnActualizar",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnCancelar",
+          "type": "Button",
+          "visibility": "private"
+        }
+      ],
+      "operations": [
+        {
+          "name": "btnActualizarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnCancelarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtCodigoBarraKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtCodigoOriginalKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtDescripcionKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtPreCompraKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtPreVentaKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "txtStockActualKeyPressed",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "yDuRAYWGAqDICg2x",
+      "logicalId": "delete-article",
+      "name": "GUI Eliminar Articulo",
+      "modelType": "Class",
+      "parentId": "xduRAYWGAqDICg1u",
+      "attributes": [
+        {
+          "name": "txtCodigoBarra",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "txtDescripcion",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbMarca",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbClasificacion",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreCompra",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "txtPreVenta",
+          "type": "integer",
+          "visibility": "private"
+        },
+        {
+          "name": "cmbTipoIva",
+          "type": "ComboBox",
+          "visibility": "private"
+        },
+        {
+          "name": "txtStockActual",
+          "type": "float",
+          "visibility": "private"
+        },
+        {
+          "name": "btnEliminar",
+          "type": "Button",
+          "visibility": "private"
+        },
+        {
+          "name": "btnCancelar",
+          "type": "Button",
+          "visibility": "private"
+        }
+      ],
+      "operations": [
+        {
+          "name": "btnEliminarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        },
+        {
+          "name": "btnCancelarClick",
+          "returnType": "void",
+          "visibility": "private",
+          "parameters": []
+        }
+      ]
+    },
+    {
+      "id": "pDuRAYWGAqDICg3A",
+      "logicalId": "connection",
+      "name": "conexion",
+      "modelType": "Class",
+      "parentId": "xduRAYWGAqDICg1u",
+      "attributes": [
+        {
+          "name": "url",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "usuario",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "contraseña",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "baseDatos",
+          "type": "String",
+          "visibility": "private"
+        },
+        {
+          "name": "puerto",
+          "type": "integer",
+          "visibility": "private"
+        }
+      ],
+      "operations": [
+        {
+          "name": "conectar",
+          "returnType": "boolean",
+          "visibility": "public",
+          "parameters": []
+        },
+        {
+          "name": "cerrarConexion",
+          "returnType": "void",
+          "visibility": "public",
+          "parameters": []
+        },
+        {
+          "name": "insertarRegistro",
+          "returnType": "boolean",
+          "visibility": "public",
+          "parameters": [
+            {
+              "name": "tabla",
+              "type": "String"
+            },
+            {
+              "name": "campos",
+              "type": "String"
+            },
+            {
+              "name": "valores",
+              "type": "String"
+            }
+          ]
+        },
+        {
+          "name": "modificarRegistro",
+          "returnType": "boolean",
+          "visibility": "public",
+          "parameters": [
+            {
+              "name": "tabla",
+              "type": "String"
+            },
+            {
+              "name": "campos",
+              "type": "String"
+            },
+            {
+              "name": "condicion",
+              "type": "String"
+            }
+          ]
+        },
+        {
+          "name": "eliminarRegistro",
+          "returnType": "boolean",
+          "visibility": "public",
+          "parameters": [
+            {
+              "name": "tabla",
+              "type": "String"
+            },
+            {
+              "name": "condicion",
+              "type": "String"
+            }
+          ]
+        },
+        {
+          "name": "cargarGrilla",
+          "returnType": "boolean",
+          "visibility": "public",
+          "parameters": [
+            {
+              "name": "grilla",
+              "type": "nombre"
+            },
+            {
+              "name": "tabla",
+              "type": "String"
+            },
+            {
+              "name": "campos",
+              "type": "String"
+            },
+            {
+              "name": "condicion",
+              "type": "String"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8juRAYWGAqDICg3c",
+      "logicalId": "class-r1",
+      "name": "registra mediante",
+      "modelType": "Association",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "VduRAYWGAqDICg1w",
+      "toId": "h9uRAYWGAqDICg2G",
+      "sourceMultiplicity": "1",
+      "targetMultiplicity": "0..*"
+    },
+    {
+      "id": "FjuRAYWGAqDICg3l",
+      "logicalId": "class-r2",
+      "name": "modifica mediante",
+      "modelType": "Association",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "VduRAYWGAqDICg1w",
+      "toId": "39uRAYWGAqDICg2c",
+      "sourceMultiplicity": "1",
+      "targetMultiplicity": "0..*"
+    },
+    {
+      "id": "VjuRAYWGAqDICg3s",
+      "logicalId": "class-r3",
+      "name": "elimina mediante",
+      "modelType": "Association",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "VduRAYWGAqDICg1w",
+      "toId": "yDuRAYWGAqDICg2x",
+      "sourceMultiplicity": "1",
+      "targetMultiplicity": "0..*"
+    },
+    {
+      "id": "HjuRAYWGAqDICg30",
+      "logicalId": "class-r4",
+      "name": "usa",
+      "modelType": "Dependency",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "VduRAYWGAqDICg1w",
+      "toId": "pDuRAYWGAqDICg3A"
+    },
+    {
+      "id": "wTuRAYWGAqDICg33",
+      "logicalId": "class-r5",
+      "name": "usa para registrar",
+      "modelType": "Dependency",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "h9uRAYWGAqDICg2G",
+      "toId": "pDuRAYWGAqDICg3A"
+    },
+    {
+      "id": "UTuRAYWGAqDICg36",
+      "logicalId": "class-r6",
+      "name": "usa para actualizar",
+      "modelType": "Dependency",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "39uRAYWGAqDICg2c",
+      "toId": "pDuRAYWGAqDICg3A"
+    },
+    {
+      "id": "CTuRAYWGAqDICg39",
+      "logicalId": "class-r7",
+      "name": "usa para eliminar",
+      "modelType": "Dependency",
+      "parentId": "xduRAYWGAqDICg1u",
+      "fromId": "yDuRAYWGAqDICg2x",
+      "toId": "pDuRAYWGAqDICg3A"
+    }
+  ],
+  "readMode": "native-models"
+}

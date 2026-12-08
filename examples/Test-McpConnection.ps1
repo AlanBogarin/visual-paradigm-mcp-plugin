@@ -35,7 +35,7 @@ $notification = [Text.Encoding]::UTF8.GetBytes('{"jsonrpc":"2.0","method":"notif
 Invoke-WebRequest -Uri $Endpoint -Method Post -Headers $headers -ContentType 'application/json' -Body $notification -TimeoutSec 15 -UseBasicParsing | Out-Null
 $null = Invoke-McpRequest 'ping' @{}
 $catalog = Invoke-McpRequest 'tools/list' @{}
-$requiredTools = @('createUseCaseDiagram', 'addActor', 'addUseCase', 'addRelationship', 'generateReport')
+$requiredTools = @('createUseCaseDiagram', 'addActor', 'addUseCase', 'addRelationship', 'generateReport', 'createDocumentationDiagram', 'saveDocumentationProject', 'createClassDiagram', 'createActivityDiagram', 'createSequenceDiagram', 'createUseCaseModel', 'readUmlDiagram', 'getUseCaseSpecification')
 foreach ($name in $requiredTools) {
     if ($name -notin $catalog.tools.name) { throw "Missing MCP tool: $name" }
 }

@@ -1,0 +1,164 @@
+{
+  "tool": "createSequenceDiagram",
+  "spec": {
+    "name": "PROVEEDORES - MODIFICAR",
+    "output": "",
+    "fontSize": 16,
+    "scale": 2,
+    "width": 2280,
+    "nodes": [
+      {
+        "id": "actor",
+        "name": "Codificador",
+        "kind": "actor"
+      },
+      {
+        "id": "providers",
+        "name": ": iProveedores",
+        "kind": "lifeline"
+      },
+      {
+        "id": "new",
+        "name": ": iNuevo",
+        "kind": "lifeline"
+      },
+      {
+        "id": "edit",
+        "name": ": iModificar",
+        "kind": "lifeline"
+      },
+      {
+        "id": "delete",
+        "name": ": iEliminar",
+        "kind": "lifeline"
+      },
+      {
+        "id": "connection",
+        "name": ": oConexion",
+        "kind": "lifeline"
+      }
+    ],
+    "edges": [
+      {
+        "id": "sup-edit-m01",
+        "from": "actor",
+        "to": "providers",
+        "kind": "call",
+        "name": "Seleccionar registro a modificar",
+        "number": "1"
+      },
+      {
+        "id": "sup-edit-m02",
+        "from": "actor",
+        "to": "providers",
+        "kind": "call",
+        "name": "Clic en el botón Modificar",
+        "number": "2"
+      },
+      {
+        "id": "sup-edit-m03",
+        "from": "providers",
+        "to": "edit",
+        "kind": "call",
+        "name": "Abrir ventana Modificar",
+        "number": "2.1"
+      },
+      {
+        "id": "sup-edit-m04",
+        "from": "edit",
+        "to": "edit",
+        "kind": "call",
+        "name": "MostrarRegistro()",
+        "number": "2.1.1"
+      },
+      {
+        "id": "sup-edit-m05",
+        "from": "edit",
+        "to": "edit",
+        "kind": "call",
+        "name": "Modificar los campos",
+        "number": "2.1.2"
+      },
+      {
+        "id": "sup-edit-m06",
+        "from": "edit",
+        "to": "connection",
+        "kind": "call",
+        "name": "BuscarRegistro()",
+        "number": "2.1.3"
+      },
+      {
+        "id": "sup-edit-m07",
+        "from": "connection",
+        "to": "edit",
+        "kind": "reply",
+        "name": "Registro disponible",
+        "number": "2.1.4"
+      },
+      {
+        "id": "sup-edit-m08",
+        "from": "actor",
+        "to": "edit",
+        "kind": "call",
+        "name": "Clic en el botón Actualizar",
+        "number": "3"
+      },
+      {
+        "id": "sup-edit-m09",
+        "from": "edit",
+        "to": "edit",
+        "kind": "call",
+        "name": "ValidarCampos()",
+        "number": "3.1"
+      },
+      {
+        "id": "sup-edit-m10",
+        "from": "edit",
+        "to": "connection",
+        "kind": "call",
+        "name": "ActualizarRegistro()",
+        "number": "3.2"
+      },
+      {
+        "id": "sup-edit-m11",
+        "from": "connection",
+        "to": "edit",
+        "kind": "reply",
+        "name": "Registro actualizado",
+        "number": "3.3"
+      }
+    ],
+    "activations": [
+      {
+        "id": "bar-1",
+        "participantId": "providers",
+        "start": 1,
+        "end": 11
+      },
+      {
+        "id": "bar-2",
+        "participantId": "edit",
+        "start": 3,
+        "end": 11
+      },
+      {
+        "id": "bar-3",
+        "participantId": "connection",
+        "start": 6,
+        "end": 7
+      },
+      {
+        "id": "bar-4",
+        "participantId": "connection",
+        "start": 10,
+        "end": 11
+      },
+      {
+        "id": "actor-execution",
+        "participantId": "actor",
+        "start": 1,
+        "end": 11
+      }
+    ]
+  }
+}

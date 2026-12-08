@@ -36,6 +36,17 @@ class McpServerTest {
                 throw new IllegalStateException("No project is open.");
               }
             },
+            new DocumentationMcpToolsService() {
+              @Override
+              public String createDocumentationDiagram(JsonObject spec) {
+                return "Canvas: " + spec.get("name").getAsString();
+              }
+
+              @Override
+              public String saveDocumentationProject(String path) {
+                return "Saved: " + path;
+              }
+            },
             0);
     server.start();
     endpoint = URI.create("http://127.0.0.1:" + server.getPort() + "/mcp");
@@ -48,7 +59,7 @@ class McpServerTest {
   }
 
   @Test
-  void initializesAndListsFiveTools() throws Exception {
+  void initializesAndListsThirteenTools() throws Exception {
     JsonObject reply =
         rpc(
             "initialize",
@@ -57,8 +68,46 @@ class McpServerTest {
     assertEquals(
         "2025-06-18", reply.getAsJsonObject("result").get("protocolVersion").getAsString());
     assertEquals(
-        5, rpc("tools/list", "{}").getAsJsonObject("result").getAsJsonArray("tools").size());
+        13, rpc("tools/list", "{}").getAsJsonObject("result").getAsJsonArray("tools").size());
     assertTrue(rpc("ping", "{}").getAsJsonObject("result").entrySet().isEmpty());
+  }
+
+  @Test
+  void dispatchesObjectSpecsAndProjectSavePaths() throws Exception {
+    JsonObject created =
+        rpc(
+                "tools/call",
+                "{\"name\":\"createDocumentationDiagram\","
+                    + "\"arguments\":{\"spec\":{\"name\":\"Résumé — £\"}}}")
+            .getAsJsonObject("result");
+    assertFalse(created.get("isError").getAsBoolean());
+    assertEquals(
+        "Canvas: Résumé — £",
+        created.getAsJsonArray("content").get(0).getAsJsonObject().get("text").getAsString());
+    JsonObject saved =
+        rpc(
+                "tools/call",
+                "{\"name\":\"saveDocumentationProject\","
+                    + "\"arguments\":{\"path\":\"/tmp/new.vpp\"}}")
+            .getAsJsonObject("result");
+    assertEquals(
+        "Saved: /tmp/new.vpp",
+        saved.getAsJsonArray("content").get(0).getAsJsonObject().get("text").getAsString());
+    assertFalse(saved.get("isError").getAsBoolean());
+  }
+
+  @Test
+  void rejectsWrongTypesUnknownFieldsAndMissingSpec() throws Exception {
+    String[] invalid = {
+      "{\"name\":\"createDocumentationDiagram\",\"arguments\":{}}",
+      "{\"name\":\"createDocumentationDiagram\",\"arguments\":{\"spec\":\"text\"}}",
+      "{\"name\":\"createDocumentationDiagram\",\"arguments\":{\"spec\":{},\"typo\":true}}",
+      "{\"name\":\"saveDocumentationProject\",\"arguments\":{\"path\":false}}"
+    };
+    for (String params : invalid) {
+      assertEquals(
+          -32602, rpc("tools/call", params).getAsJsonObject("error").get("code").getAsInt());
+    }
   }
 
   @Test

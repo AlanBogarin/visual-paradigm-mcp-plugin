@@ -9,6 +9,9 @@ import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import fi.iki.elonen.NanoHTTPD;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +23,8 @@ public class McpServer {
   private static final List<String> PROTOCOLS = List.of(PROTOCOL, "2025-03-26", "2024-11-05");
   private static final Gson JSON = new GsonBuilder().serializeNulls().create();
   private final UseCaseMcpToolsService tools;
+  private final DocumentationMcpToolsService documentation;
+  private final UmlMcpToolsService uml;
   private final int port;
   private NanoHTTPD server;
 
@@ -29,7 +34,24 @@ public class McpServer {
   }
 
   public McpServer(UseCaseMcpToolsService tools, int port) {
+    this(tools, new DocumentationMcpToolsService(), port);
+  }
+
+  /** Creates a server with injectable modeling services, also used by real HTTP tests. */
+  public McpServer(
+      UseCaseMcpToolsService tools, DocumentationMcpToolsService documentation, int port) {
+    this(tools, documentation, new UmlMcpToolsService(), port);
+  }
+
+  /** Creates a server with injectable native UML operations. */
+  public McpServer(
+      UseCaseMcpToolsService tools,
+      DocumentationMcpToolsService documentation,
+      UmlMcpToolsService uml,
+      int port) {
     this.tools = tools;
+    this.documentation = documentation;
+    this.uml = uml;
     this.port = port;
   }
 
@@ -128,8 +150,9 @@ public class McpServer {
       }
       String method = request.get("method").getAsString();
       if (id == null) {
-        return NanoHTTPD.newFixedLengthResponse(
-            NanoHTTPD.Response.Status.ACCEPTED, "application/json", "");
+        return closeConnection(
+            NanoHTTPD.newFixedLengthResponse(
+                NanoHTTPD.Response.Status.ACCEPTED, "application/json", ""));
       }
       JsonObject params = new JsonObject();
       if (request.has("params")) {
@@ -190,15 +213,24 @@ public class McpServer {
     result.add("capabilities", capabilities);
     JsonObject info = new JsonObject();
     info.addProperty("name", "visual-paradigm-use-case-mcp-server");
-    info.addProperty("version", "0.1.0");
+    info.addProperty("version", "0.3.0");
     result.add("serverInfo", info);
     result.addProperty(
         "instructions",
         "Operate on the project currently open in Visual Paradigm. "
-            + "Changes remain unsaved until the user saves the project. "
+            + "Changes remain unsaved until the user saves or calls saveDocumentationProject. "
             + "Use unique diagram and element names. "
             + "For Include/Extend, actorName is the source use case. "
-            + "generateReport reads the actual diagram.");
+            + "generateReport reads the actual use case diagram. "
+            + "createClassDiagram, createActivityDiagram, createSequenceDiagram "
+            + "and createUseCaseModel "
+            + "create native UML models and measured PNG exports. "
+            + "readUmlDiagram reads the actual models; "
+            + "getUseCaseSpecification retrieves the stored eight-section specification. "
+            + "createDocumentationDiagram creates an editable documentation canvas and an original "
+            + "PNG export, not a native UML sequence/class model or CE screenshot. "
+            + "Use one operation or sequence section per image. Output paths must be absolute "
+            + "and new; existing files and diagrams are never replaced.");
     return result;
   }
 
@@ -223,12 +255,20 @@ public class McpServer {
     }
     JsonObject schema = definition.getAsJsonObject("inputSchema");
     for (JsonElement key : schema.getAsJsonArray("required")) {
-      required(args, key.getAsString());
+      if (!args.has(key.getAsString())) {
+        throw new IllegalArgumentException("Missing argument: " + key.getAsString());
+      }
     }
     for (Map.Entry<String, JsonElement> entry : args.entrySet()) {
-      if (!schema.getAsJsonObject("properties").has(entry.getKey())
-          || !isString(entry.getValue())) {
-        throw new IllegalArgumentException("Unknown or non-string argument: " + entry.getKey());
+      JsonElement property = schema.getAsJsonObject("properties").get(entry.getKey());
+      if (property == null) {
+        throw new IllegalArgumentException("Unknown argument: " + entry.getKey());
+      }
+      String type = property.getAsJsonObject().get("type").getAsString();
+      if ("object".equals(type)) {
+        DocumentationSpec.object(entry.getValue(), entry.getKey());
+      } else {
+        required(args, entry.getKey());
       }
     }
     try {
@@ -253,6 +293,30 @@ public class McpServer {
           break;
         case "generateReport":
           output = tools.generateReport(required(args, "diagramName"));
+          break;
+        case "createDocumentationDiagram":
+          output = documentation.createDocumentationDiagram(args.getAsJsonObject("spec"));
+          break;
+        case "saveDocumentationProject":
+          output = documentation.saveDocumentationProject(required(args, "path"));
+          break;
+        case "createClassDiagram":
+          output = uml.createDiagram("class", args.getAsJsonObject("spec"));
+          break;
+        case "createActivityDiagram":
+          output = uml.createDiagram("activity", args.getAsJsonObject("spec"));
+          break;
+        case "createSequenceDiagram":
+          output = uml.createDiagram("sequence", args.getAsJsonObject("spec"));
+          break;
+        case "createUseCaseModel":
+          output = uml.createDiagram("usecase", args.getAsJsonObject("spec"));
+          break;
+        case "readUmlDiagram":
+          output = uml.readDiagram(required(args, "diagramName"));
+          break;
+        case "getUseCaseSpecification":
+          output = uml.getSpecification(required(args, "diagramName"), required(args, "useCaseId"));
           break;
         default:
           throw new IllegalArgumentException("Unknown tool: " + name);
@@ -305,7 +369,98 @@ public class McpServer {
             "Read actors, use cases and relationships actually present in the named diagram.",
             List.of("diagramName"),
             List.of()));
+    JsonObject canvas =
+        tool(
+            "createDocumentationDiagram",
+            "Create an editable documentation canvas in the open VP project and export an original "
+                + "PNG without a watermark. Supports boxes, actors, use cases, actions, decisions, "
+                + "start/end nodes, notes and routed connectors. Uses a class-diagram canvas; "
+                + "sequence/Gantt views are presentation drawings, not native semantic UML models. "
+                + "Split sequence views into one section per image. "
+                + "Requires a new absolute .png path.",
+            List.of("spec"),
+            List.of());
+    canvas
+        .getAsJsonObject("inputSchema")
+        .getAsJsonObject("properties")
+        .add("spec", documentationSchema());
+    result.add(canvas);
+    result.add(
+        tool(
+            "saveDocumentationProject",
+            "Save the entire current editable project to a new absolute .vpp path. "
+                + "Checks that Visual Paradigm saved a nonempty file. "
+                + "Never overwrites an existing file.",
+            List.of("path"),
+            List.of()));
+    String[][] nativeTools = {
+      {
+        "createClassDiagram",
+        "class",
+        "Native UML classes, attributes, operations, parameters, "
+            + "associations, dependencies and multiplicities."
+      },
+      {
+        "createActivityDiagram",
+        "activity",
+        "Native UML actions, guarded control flows, decisions, merges, "
+            + "fork/join and responsibility partitions."
+      },
+      {
+        "createSequenceDiagram",
+        "sequence",
+        "Native UML participants, activations and ordered "
+            + "call/async/reply/create/delete messages. One operation per view."
+      },
+      {
+        "createUseCaseModel",
+        "usecase",
+        "Native use case graph with actors, system boundaries, "
+            + "Include/Extend/generalization and optional eight-section specifications."
+      }
+    };
+    for (String[] entry : nativeTools) {
+      JsonObject definition =
+          tool(
+              entry[0],
+              entry[2]
+                  + " Exports a measured, original PNG at a new absolute output path. "
+                  + "Text is never shrunk; invalid layouts fail before project mutation.",
+              List.of("spec"),
+              List.of());
+      definition
+          .getAsJsonObject("inputSchema")
+          .getAsJsonObject("properties")
+          .add("spec", UmlSpec.schema(entry[1]));
+      result.add(definition);
+    }
+    result.add(
+        tool(
+            "readUmlDiagram",
+            "Read native model types, class members, relationship endpoints, "
+                + "guards, messages and partitions from the named diagram.",
+            List.of("diagramName"),
+            List.of()));
+    result.add(
+        tool(
+            "getUseCaseSpecification",
+            "Read the structured specification persisted on a use case; "
+                + "useCaseId accepts a logical node id or VP model id.",
+            List.of("diagramName", "useCaseId"),
+            List.of()));
     return result;
+  }
+
+  private static JsonObject documentationSchema() {
+    try (InputStream stream = McpServer.class.getResourceAsStream("/documentation-schema.json")) {
+      if (stream == null) {
+        throw new IllegalStateException("Bundled documentation schema is missing.");
+      }
+      return JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8))
+          .getAsJsonObject();
+    } catch (IOException e) {
+      throw new IllegalStateException("Cannot read documentation schema.", e);
+    }
   }
 
   private static JsonObject tool(
@@ -369,11 +524,19 @@ public class McpServer {
   }
 
   private static NanoHTTPD.Response json(JsonObject value) {
-    return NanoHTTPD.newFixedLengthResponse(
-        NanoHTTPD.Response.Status.OK, "application/json; charset=utf-8", JSON.toJson(value));
+    return closeConnection(
+        NanoHTTPD.newFixedLengthResponse(
+            NanoHTTPD.Response.Status.OK, "application/json; charset=utf-8", JSON.toJson(value)));
   }
 
   private static NanoHTTPD.Response response(NanoHTTPD.Response.Status status, String message) {
-    return NanoHTTPD.newFixedLengthResponse(status, "text/plain; charset=utf-8", message);
+    return closeConnection(
+        NanoHTTPD.newFixedLengthResponse(status, "text/plain; charset=utf-8", message));
+  }
+
+  private static NanoHTTPD.Response closeConnection(NanoHTTPD.Response result) {
+    // Each POST has a finite response; do not leave client handlers reading during plugin unload.
+    result.closeConnection(true);
+    return result;
   }
 }
